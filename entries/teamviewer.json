@@ -1,0 +1,28 @@
+{
+  "id": "teamviewer",
+  "name": "TeamViewer",
+  "publisher": "TeamViewer",
+  "match": {
+    "exe": [
+      "TeamViewer_Service.exe"
+    ],
+    "name": [
+      "TeamViewer"
+    ]
+  },
+  "signer": [
+    "TeamViewer Germany GmbH"
+  ],
+  "verdict": "depends",
+  "what": {
+    "en": "Lets another person, or you from elsewhere, see and control this PC.",
+    "tr": "Başka birinin ya da uzaktayken senin bu bilgisayarı görüp yönetmesini sağlar."
+  },
+  "off": {
+    "en": "Nobody can connect to this PC through TeamViewer while it is not running. If you did not install it yourself, find out who did.",
+    "tr": "Çalışmadığı sürece kimse TeamViewer ile bu bilgisayara bağlanamaz. Sen kurmadıysan kimin kurduğunu öğren."
+  },
+  "sources": [
+    "https://www.teamviewer.com/en/global/support/knowledge-base/teamviewer-remote/remote-control/"
+  ]
+}

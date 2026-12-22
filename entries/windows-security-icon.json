@@ -1,0 +1,29 @@
+{
+  "id": "windows-security-icon",
+  "name": "Windows Security notification icon",
+  "publisher": "Microsoft Corporation",
+  "match": {
+    "exe": [
+      "SecurityHealthSystray.exe"
+    ],
+    "name": [
+      "SecurityHealth"
+    ]
+  },
+  "signer": [
+    "Microsoft Corporation",
+    "Microsoft Windows"
+  ],
+  "verdict": "keep",
+  "what": {
+    "en": "The shield icon near the clock. It is part of Windows and shows the state of Windows Security.",
+    "tr": "Saatin yanındaki kalkan simgesi. Windows’un parçasıdır ve Windows Güvenliği’nin durumunu gösterir."
+  },
+  "off": {
+    "en": "The shield icon disappears, so you may miss a warning.",
+    "tr": "Kalkan simgesi kaybolur; bir uyarıyı kaçırabilirsin."
+  },
+  "sources": [
+    "https://learn.microsoft.com/en-us/answers/questions/3900707/should-i-be-concerned-about-securityhealthsystray"
+  ]
+}

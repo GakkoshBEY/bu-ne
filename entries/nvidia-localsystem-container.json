@@ -1,0 +1,29 @@
+{
+  "id": "nvidia-localsystem-container",
+  "name": "NVIDIA LocalSystem Container",
+  "publisher": "NVIDIA",
+  "match": {
+    "exe": [
+      "nvcontainer.exe"
+    ],
+    "name": [
+      "NvContainerLocalSystem"
+    ]
+  },
+  "signer": [
+    "NVIDIA Corporation"
+  ],
+  "verdict": "depends",
+  "what": {
+    "en": "Runs the NVIDIA App and its extras: the in-game overlay, screen recording and game settings.",
+    "tr": "NVIDIA App’i ve eklerini çalıştırır: oyun içi katman, ekran kaydı ve oyun ayarları."
+  },
+  "off": {
+    "en": "The NVIDIA App, the overlay and recording may stop working. It is not the graphics driver itself.",
+    "tr": "NVIDIA App, oyun içi katman ve kayıt çalışmayabilir. Ekran kartı sürücüsünün kendisi değildir."
+  },
+  "sources": [
+    "https://www.glarysoft.com/startups/nvidialocalsystemcontainer/nvcontainerexe/353742",
+    "https://frozentweaks.com/tweaks/disable-nvidia-telemetry-services"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "spotify",
+  "name": "Spotify",
+  "publisher": "Spotify AB",
+  "match": {
+    "exe": [
+      "Spotify.exe"
+    ],
+    "name": [
+      "Spotify"
+    ]
+  },
+  "signer": [],
+  "verdict": "safe",
+  "what": {
+    "en": "Music and podcast player.",
+    "tr": "Müzik ve podcast uygulaması."
+  },
+  "off": {
+    "en": "Spotify no longer opens by itself. Nothing else changes. Spotify has its own switch for this in Settings.",
+    "tr": "Spotify kendiliğinden açılmaz, başka bir şey değişmez. Aynı düğme Spotify’ın ayarlarında da var."
+  },
+  "sources": [
+    "https://community.spotify.com/forum/en/kb/articles/777-stop-spotify-from-opening-automatically-on-desktop"
+  ]
+}

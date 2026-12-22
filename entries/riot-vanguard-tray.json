@@ -1,0 +1,28 @@
+{
+  "id": "riot-vanguard-tray",
+  "name": "Riot Vanguard",
+  "publisher": "Riot Games",
+  "match": {
+    "exe": [
+      "vgtray.exe"
+    ],
+    "name": [
+      "Riot Vanguard"
+    ]
+  },
+  "signer": [
+    "Riot Games, Inc."
+  ],
+  "verdict": "depends",
+  "what": {
+    "en": "The tray icon of Vanguard, the anti-cheat that VALORANT and League of Legends need. It shows whether Vanguard is running and lets you stop or start it.",
+    "tr": "VALORANT ve League of Legends’ın istediği hile koruması Vanguard’ın saat yanındaki simgesi. Vanguard’ın çalışıp çalışmadığını gösterir, durdurup başlatmanı sağlar."
+  },
+  "off": {
+    "en": "If Vanguard itself is off when you want to play, you may have to restart the PC first. If you do not play a Riot game that needs it, you can uninstall it; the game installs it again when needed.",
+    "tr": "Oynamak istediğinde Vanguard kapalıysa önce bilgisayarı yeniden başlatman gerekebilir. Onu isteyen bir Riot oyunu oynamıyorsan kaldırabilirsin; oyun gerektiğinde yeniden kurar."
+  },
+  "sources": [
+    "https://support.riotgames.com/en-us/riot/performance/what-is-vanguard"
+  ]
+}

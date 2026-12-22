@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A plain-language dictionary of the programs that start with Windows: what each one does and what happens if you turn it off.">
+<meta property="og:title" content="Bu Ne? What starts with your Windows, in plain words">
+<meta property="og:description" content="What each startup program does, and what happens if you turn it off.">
+<meta property="og:url" content="https://gakkoshbey.github.io/bu-ne/">
+<meta property="og:image" content="https://raw.githubusercontent.com/GakkoshBEY/bu-ne/main/docs/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Bu Ne?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23125a63'/%3E%3Cpath d='M11 12.5a5 5 0 1 1 7.6 4.3c-1.7 1-2.6 1.9-2.6 3.7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='25' r='2' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f3f6f6,#12191b); --panel:light-dark(#fff,#1a2326); --line:light-dark(#d5dedf,#2e3b3f);
+  --ink:light-dark(#152427,#e6eeef); --soft:light-dark(#4c5f63,#a3b4b7);
+  --accent:light-dark(#125a63,#74c8d2); --on-accent:light-dark(#fff,#0c2024); --wash:light-dark(#e2eeef,#21343a);
+  --safe:light-dark(#1b6b3a,#7ed39c); --depends:light-dark(#855100,#ecba66); --keep:light-dark(#2a539b,#9dbdf3);
+  --unknown:light-dark(#566367,#a9b8bb); --alert:light-dark(#aa2a1c,#ff9e90); --alert-wash:light-dark(#fcecea,#3a2220);
+  font:16px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);scrollbar-color:var(--soft) var(--bg)}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+h1,h2,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:2px}
+button,input,select{font:inherit;color:inherit}
+svg{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.page{max-width:66rem;margin:auto;padding:1.25rem 1.5rem 4rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:2rem}
+.brand{font-weight:700;font-size:1.125rem}
+select{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem;cursor:pointer}
+select:hover{border-color:var(--soft)}
+h1{font-size:2rem;line-height:1.2;letter-spacing:-.015em;text-wrap:balance;max-width:24em}
+.lead{color:var(--soft);max-width:68ch;margin-top:.6rem}
+.layout{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:2.25rem;margin-top:2rem;align-items:start}
+aside{position:sticky;top:1.25rem}
+input{width:100%;background:var(--panel);border:1px solid var(--soft);border-radius:8px;padding:.55rem .75rem;caret-color:var(--accent)}
+input::placeholder{color:var(--soft);opacity:1}
+.filters{margin-top:.9rem;display:grid;gap:2px}
+.filters button{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:.45rem .65rem;cursor:pointer}
+.filters button:hover{background:var(--wash)}
+.filters button:active{background:var(--line)}
+.filters button[aria-pressed=true]{background:var(--wash);font-weight:600}
+.count{margin-left:auto;color:var(--soft);font-variant-numeric:tabular-nums;font-weight:400}
+.safe{color:var(--safe)}.depends{color:var(--depends)}.keep{color:var(--keep)}.unknown{color:var(--unknown)}.alert{color:var(--alert)}
+section+section{margin-top:2.25rem}
+h2{font-size:1.1875rem;line-height:1.3;display:flex;gap:.5rem;align-items:center}
+.hint{color:var(--soft);margin-top:.15rem;max-width:68ch}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:.8rem;overflow:clip}
+#results>.list{margin-top:0}
+details+details{border-top:1px solid var(--line)}
+summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem 1rem;padding:.85rem 1.1rem;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--wash)}
+summary:focus-visible{outline-offset:-3px}
+.name{font-weight:650;overflow-wrap:anywhere}
+.name small{font-weight:400;font-size:.875rem;color:var(--soft);margin-left:.5rem}
+.what{grid-column:1;color:var(--soft);max-width:66ch}
+.end{grid-column:2;grid-row:1/span 2;display:flex;align-items:center;gap:.75rem;font-size:.9375rem;white-space:nowrap}
+.verdict{display:flex;align-items:center;gap:.4rem;font-weight:600}
+.arrow{display:flex;color:var(--soft);transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+details[open] .arrow{transform:rotate(180deg)}
+.body{padding:.15rem 1.1rem 1.25rem;display:grid;gap:.95rem}
+.body b{display:block;font-weight:600;font-size:.9375rem}
+.body p,.body ul{max-width:68ch}
+.found{display:grid;gap:.15rem;font-size:.9375rem}
+.found li{overflow-wrap:anywhere}
+.found span{color:var(--soft)}
+.note{display:flex;gap:.6rem;padding:.65rem .8rem;border-radius:8px;background:var(--wash);max-width:70ch}
+.note.bad{background:var(--alert-wash);color:var(--alert)}
+.note svg{margin-top:.15em}
+textarea{width:100%;height:11rem;font:.8125rem/1.5 "Cascadia Mono",Consolas,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.75rem;resize:vertical;margin:.5rem 0}
+.btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:.5rem .95rem;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}.btn:active{filter:brightness(.92)}
+.empty{padding:2rem 1.1rem;color:var(--soft)}
+footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);color:var(--soft);display:grid;gap:.4rem;font-size:.9375rem}
+footer p{max-width:75ch}
+@media (max-width:52rem){
+  .page{padding:1rem 1rem 3rem} header{margin-bottom:1.25rem} h1{font-size:1.625rem}
+  .layout{grid-template-columns:minmax(0,1fr);gap:1.75rem;margin-top:1.5rem} aside{position:static}
+  .filters{display:flex;flex-wrap:wrap;gap:.35rem} .filters button{width:auto;border:1px solid var(--line);background:var(--panel);padding:.4rem .7rem;min-height:2.6rem} .count{margin-left:0}
+  .end:has(.verdict){grid-column:1/-1;grid-row:auto;justify-content:space-between;margin-top:.35rem}
+}
+@media (prefers-reduced-motion:reduce){.arrow{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <span class="brand">Bu Ne?</span>
+    <select id="lang"></select>
+  </header>
+  <main>
+    <h1 id="title"></h1>
+    <p class="lead" id="lead"></p>
+    <div class="layout">
+      <aside>
+        <input id="q" type="search" autocomplete="off" spellcheck="false">
+        <div class="filters" id="filters" role="group"></div>
+      </aside>
+      <div id="results"></div>
+    </div>
+  </main>
+  <footer id="foot"></footer>
+</div>
+<noscript>This page needs JavaScript.</noscript>
+
+<script id="data">/*BUNE_DATA*/</script>
+<script id="logic">
+// Pure functions: no page access here, test/bune.test.mjs runs this block in Node.
+const toRegex = p => new RegExp('^' + p.split('*').map(s => s.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$', 'i')
+const hits = (patterns, value) => (patterns || []).some(p => toRegex(p).test(value))
+const findEntry = (entries, item) =>
+  entries.find(e => hits(e.match.name, item.name)) || entries.find(e => hits(e.match.exe, item.exe))
+
+// What the file itself tells us: '', 'missing', 'unsigned' or 'mismatch' (says it is X, not signed by X).
+function checkFile(item, entry) {
+  if (!item.exists) return 'missing'
+  if (item.signature === 'HashMismatch') return 'mismatch'
+  const plain = s => s.toLowerCase().replace(/[^a-z0-9]/g, '')
+  const known = entry ? entry.signer.map(plain) : []
+  if (item.signature !== 'Valid') return known.length ? 'mismatch' : 'unsigned'
+  // Microsoft signs drivers made by others, so its signature is never a mismatch.
+  if (known.length && !known.includes(plain(item.signer)) && !/^microsoft /i.test(item.signer)) return 'mismatch'
+  return ''
+}
+
+// One row per known program (it may have several startup items), one row per unknown item.
+function buildRows(entries, scan) {
+  const rows = new Map()
+  let hidden = 0
+  for (const raw of scan) {
+    const entry = findEntry(entries, raw)
+    const item = { ...raw, check: checkFile(raw, entry) }
+    if (!entry && /^microsoft/i.test(item.publisher) && /^microsoft/i.test(item.signer)) { hidden++; continue }
+    const key = entry ? entry.id : `${item.kind}:${item.name}`
+    if (!rows.has(key)) rows.set(key, { entry, items: [] })
+    rows.get(key).items.push(item)
+  }
+  for (const r of rows.values()) {
+    const on = r.items.filter(i => i.enabled && i.check !== 'missing')
+    r.group = r.items.some(i => i.check === 'mismatch') ? 'alert'
+      : on.length ? (r.entry ? r.entry.verdict : 'unknown')
+      : r.items.every(i => i.check === 'missing') ? 'gone' : 'off'
+  }
+  return { rows: [...rows.values()], hidden }
+}
+
+// Ready-to-fill entry for a program nobody has described yet. Ids that differ per PC become *.
+function template(item) {
+  const name = item.name.replace(/\{?[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\}?|[0-9a-f]{16,}|\d{6,}/gi, '*')
+  const title = (item.display || name).replace(/[*\s]+$/, '')
+  const id = title.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'program'
+  return { id, file: `entries/${id}.json`, text: JSON.stringify({
+    id, name: title, publisher: item.publisher, match: { name: [name], ...(item.exe && { exe: [item.exe] }) },
+    signer: item.signer ? [item.signer] : [], verdict: 'unknown', what: { en: '' }, off: { en: '' }, sources: ['https://'],
+  }, null, 2) }
+}
+</script>
+<script>
+const REPO = 'https://github.com/GakkoshBEY/bu-ne'
+
+const T = {
+  en: { _: 'English', lang: 'Language', search: 'Search a program or file name', filter: 'Show', all: 'All',
+    safe: 'You can turn it off', depends: 'Keep it if you use it', keep: 'Leave it on', unknown: 'Not known', alert: 'Take a look', gone: 'Leftovers', off: 'Already off',
+    hint: { alert: 'The name matches a program we know, but the file is not signed by its maker.', safe: 'Your PC and the program itself keep working.',
+      depends: 'Turn these off only if you do not need what they do.', keep: 'These protect the PC, update it, or run its hardware.',
+      unknown: 'We cannot give advice on these yet. Not known does not mean harmful.', gone: 'Windows still lists these, but the file is gone. Nothing starts.', off: 'These do not start with Windows.' },
+    title: 'What is this program that starts with Windows?', lead: n => `${n} programs, explained in plain words: what each one does, and what happens if you turn it off. Every entry gives its source.`,
+    rTitle: n => `${n} programs start with your PC`, rLead: n => `${n ? `You can turn off ${n} of them without worry. ` : ""}This report only shows the list; it changed nothing on your PC.`,
+    ifOff: 'If you turn it off', source: 'Source', where: 'Where it starts from', how: 'How to turn it off',
+    howRun: 'Press Ctrl + Shift + Esc, open Startup apps, select it and choose Disable. You can enable it again in the same place.',
+    howService: 'This is a Windows service. Use the program’s own settings first. Otherwise open the Services app, open its properties and set Startup type to Manual. Set it back to Automatic to undo.',
+    howTask: 'Open Task Scheduler, find it by name, right-click and choose Disable. You can enable it again in the same place.',
+    kind: { run: 'Startup app', folder: 'Startup folder', service: 'Service', task: 'Scheduled task' }, isOff: 'off', signedBy: 'signed by', notSigned: 'not signed', noFile: 'file not found',
+    mismatch: 'This may be another program using the same name, or an old version. Scan the file with your antivirus before you trust it.',
+    unsigned: 'The file carries no signature, so Windows cannot tell who made it. Small programs are often like this; it is not proof of harm.',
+    nobody: 'Nobody has described this program yet.', add: 'Do you know what it is? Fill this in and send it to the project:', copy: 'Copy', copied: 'Copied', copyFail: 'Press Ctrl + C to copy', propose: 'Send on GitHub',
+    none: 'No program matches. Try the file name, for example Discord.exe.', noTr: '',
+    foot: ['This is advice written by volunteers, not a guarantee. If something stops working, turn it on again in the same place.'], hidden: n => `${n} items that belong to Windows are not shown. Startup apps from the Microsoft Store and services that run inside svchost.exe are not checked.`, project: 'Project page' },
+  tr: { _: 'Türkçe', lang: 'Dil', search: 'Program ya da dosya adı ara', filter: 'Göster', all: 'Hepsi',
+    safe: 'Kapatabilirsin', depends: 'Kullanıyorsan açık kalsın', keep: 'Açık kalsın', unknown: 'Bilinmiyor', alert: 'Bir göz at', gone: 'Kalıntılar', off: 'Zaten kapalı',
+    hint: { alert: 'Adı bildiğimiz bir programla aynı ama dosyada yapımcısının imzası yok.', safe: 'Bilgisayarın da programın kendisi de çalışmaya devam eder.',
+      depends: 'Yaptığı işe ihtiyacın yoksa kapat.', keep: 'Bunlar bilgisayarı korur, günceller ya da donanımını çalıştırır.',
+      unknown: 'Bunlar için henüz bir şey öneremiyoruz. Bilinmiyor demek zararlı demek değil.', gone: 'Windows listesinde duruyorlar ama dosyaları yok. Hiçbir şey açılmıyor.', off: 'Bunlar Windows’la birlikte açılmıyor.' },
+    title: 'Windows’la birlikte açılan bu program ne?', lead: n => `${n} program, sade bir dille: ne işe yarar, kapatırsan ne olur. Her kaydın kaynağı yanında.`,
+    rTitle: n => `Bilgisayarınla birlikte ${n} program açılıyor`, rLead: n => `${n ? `İçlerinden ${n} tanesini gönül rahatlığıyla kapatabilirsin. ` : ""}Bu rapor yalnız listeyi gösterir; bilgisayarında hiçbir şeyi değiştirmedi.`,
+    ifOff: 'Kapatırsan', source: 'Kaynak', where: 'Nereden açılıyor', how: 'Nasıl kapatılır',
+    howRun: 'Ctrl + Shift + Esc’e bas, Başlangıç uygulamaları’nı aç, programı seç ve Devre dışı bırak’a tıkla. Aynı yerden geri açabilirsin.',
+    howService: 'Bu bir Windows hizmeti. Önce programın kendi ayarlarına bak. Orada yoksa Hizmetler uygulamasını aç, özelliklerine gir ve Başlangıç türünü El ile yap. Geri almak için yeniden Otomatik seç.',
+    howTask: 'Görev Zamanlayıcı’yı aç, adıyla bul, sağ tıkla ve Devre dışı bırak’ı seç. Aynı yerden geri açabilirsin.',
+    kind: { run: 'Başlangıç uygulaması', folder: 'Başlangıç klasörü', service: 'Hizmet', task: 'Zamanlanmış görev' }, isOff: 'kapalı', signedBy: 'imzalayan:', notSigned: 'imzasız', noFile: 'dosya bulunamadı',
+    mismatch: 'Aynı adı kullanan başka bir program ya da eski bir sürüm olabilir. Güvenmeden önce dosyayı virüs programınla tara.',
+    unsigned: 'Dosyada imza yok; bu yüzden Windows onu kimin yaptığını söyleyemiyor. Küçük programlarda sık görülür, zararlı olduğunu göstermez.',
+    nobody: 'Bu programı henüz kimse anlatmamış.', add: 'Ne olduğunu biliyor musun? Şunu doldurup projeye gönder:', copy: 'Kopyala', copied: 'Kopyalandı', copyFail: 'Kopyalamak için Ctrl + C’ye bas', propose: 'GitHub’da gönder',
+    none: 'Eşleşen program yok. Dosya adını dene, örneğin Discord.exe.', noTr: 'Bu kayıt henüz Türkçeye çevrilmemiş.',
+    foot: ['Buradaki öneriler gönüllülerin yazdığı tavsiyelerdir, garanti değildir. Bir şey çalışmaz olursa aynı yerden yeniden aç.'], hidden: n => `Windows’un kendi parçası olan ${n} öge gösterilmiyor. Microsoft Store’dan gelen başlangıç uygulamalarına ve svchost.exe içinde çalışan hizmetlere bakılmıyor.`, project: 'Proje sayfası' },
+}
+const ICON = {
+  safe: 'M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M8.5 12.2l2.4 2.4 4.6-4.9', depends: 'M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M12 8v4.2l2.8 1.8',
+  keep: 'M12 3.5l7 2.6v5.2c0 4.3-2.9 7.6-7 9.2-4.1-1.6-7-4.9-7-9.2V6.1z', unknown: 'M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M9.8 10a2.3 2.3 0 1 1 3.4 2c-.8.5-1.2 1-1.2 1.7M12 16.2v.1',
+  alert: 'M12 4.5l8.3 14.5H3.7zM12 10v4M12 16.6v.1', off: 'M8 6.5a7 7 0 1 0 8 0M12 4v7', gone: 'M5 7h14M10 7V5h4v2M7 7l.8 12h8.4L17 7', arrow: 'M6 9.5l6 6 6-6', all: 'M5 7h14M5 12h14M5 17h14',
+}
+const entries = (window.ENTRIES || []).slice().sort((a, b) => a.name.localeCompare(b.name))
+const report = window.SCAN ? buildRows(entries, window.SCAN) : null
+const rows = report ? report.rows : entries.map(entry => ({ entry, items: [], group: entry.verdict }))
+const GROUPS = report ? ['alert', 'safe', 'depends', 'keep', 'unknown', 'gone', 'off'] : ['safe', 'depends', 'keep', 'unknown']
+const $ = id => document.getElementById(id)
+let lang = 'en', filter = 'all'
+try { lang = localStorage.getItem('bune-lang') || (T[navigator.language.slice(0, 2)] ? navigator.language.slice(0, 2) : 'en') } catch {}
+if (!T[lang]) lang = 'en'
+
+// Text always goes in as text nodes, never as HTML: program names come from the PC.
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag)
+  for (const [k, v] of Object.entries(attrs || {})) k.startsWith('on') ? n.addEventListener(k.slice(2), v) : n.setAttribute(k, v)
+  n.append(...kids.filter(k => k != null && k !== ''))
+  return n
+}
+function icon(name) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path')
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', ICON[name]); s.append(p)
+  return s
+}
+const rowName = r => r.entry ? r.entry.name : (r.items[0].display || r.items[0].name)
+const haystack = r => [rowName(r), r.entry && [r.entry.publisher, ...Object.values(r.entry.match).flat(), ...Object.values(r.entry.what)], r.items.map(i => [i.name, i.exe, i.publisher])]
+  .flat(9).join(' ').toLocaleLowerCase(lang)
+
+function unknownBox(t, item) {
+  const tpl = template(item)
+  const area = el('textarea', { readonly: '', spellcheck: 'false', 'aria-label': tpl.file })
+  area.value = tpl.text
+  const button = el('button', { class: 'btn', type: 'button', onclick: async () => {
+    try { await navigator.clipboard.writeText(tpl.text); button.textContent = t.copied }
+    catch { area.focus(); area.select(); button.textContent = t.copyFail }
+  } }, t.copy)
+  return el('div', {}, el('p', {}, t.add), area, button,
+    REPO && el('span', {}, '  ', el('a', { href: `${REPO}/new/main?filename=${encodeURIComponent(tpl.file)}&value=${encodeURIComponent(tpl.text)}`, target: '_blank', rel: 'noreferrer' }, t.propose)))
+}
+
+function row(t, r) {
+  const e = r.entry, say = o => o[lang] || o.en
+  const checks = new Set(r.items.map(i => i.check))
+  const publisher = e ? e.publisher : r.items[0].publisher
+  const kinds = new Set(r.items.filter(i => i.enabled && i.check !== 'missing').map(i => i.kind === 'folder' ? 'run' : i.kind))
+  const mayTurnOff = r.group === 'safe' || r.group === 'depends'
+  return el('details', {},
+    el('summary', {},
+      el('span', { class: 'name' }, rowName(r), publisher && publisher !== rowName(r) ? el('small', {}, publisher) : ''),
+      el('span', { class: 'what' }, e ? say(e.what) : t.nobody),
+      el('span', { class: 'end' }, report ? '' : el('span', { class: `verdict ${r.group}` }, icon(r.group), t[r.group]), el('span', { class: 'arrow' }, icon('arrow')))),
+    el('div', { class: 'body' },
+      checks.has('mismatch') ? el('p', { class: 'note bad' }, icon('alert'), el('span', {}, t.mismatch)) : '',
+      checks.has('unsigned') ? el('p', { class: 'note' }, icon('unknown'), el('span', {}, t.unsigned)) : '',
+      e ? el('div', {}, el('b', {}, t.ifOff), el('p', {}, say(e.off))) : '',
+      e && !e.what[lang] && t.noTr ? el('p', { class: 'hint' }, t.noTr) : '',
+      mayTurnOff && kinds.size ? el('div', {}, el('b', {}, t.how), ...[...kinds].map(k => el('p', {}, t['how' + k[0].toUpperCase() + k.slice(1)]))) : '',
+      r.items.length ? el('div', {}, el('b', {}, t.where), el('ul', { class: 'found' }, ...r.items.map(i => el('li', {}, `${t.kind[i.kind]}: ${i.name} `,
+        el('span', {}, '(' + [i.exe, i.check === 'missing' ? t.noFile : i.signer ? `${t.signedBy} ${i.signer}` : t.notSigned, i.enabled ? '' : t.isOff].filter(Boolean).join(', ') + ')'))))) : '',
+      e ? el('div', {}, el('b', {}, t.source), el('ul', {}, ...e.sources.map(s => el('li', {}, el('a', { href: s, target: '_blank', rel: 'noreferrer' }, new URL(s).hostname.replace(/^www\./, '')))))) : '',
+      !e && !checks.has('missing') ? unknownBox(t, r.items[0]) : ''))
+}
+
+function draw() {
+  const t = T[lang], q = $('q').value.trim().toLocaleLowerCase(lang)
+  const count = g => rows.filter(r => r.group === g).length
+  document.documentElement.lang = lang
+  $('lang').setAttribute('aria-label', t.lang)
+  $('q').placeholder = t.search
+  $('q').setAttribute('aria-label', t.search)
+  $('filters').setAttribute('aria-label', t.filter)
+  $('title').textContent = report ? t.rTitle(rows.length - count('gone') - count('off')) : t.title
+  $('lead').textContent = report ? t.rLead(count('safe')) : t.lead(entries.length)
+  document.title = `Bu Ne? ${$('title').textContent}`
+
+  $('filters').replaceChildren(...['all', ...GROUPS.filter(count)].map(g => el('button', { type: 'button', 'aria-pressed': String(filter === g), 'data-g': g, onclick: () => {
+    filter = g; draw(); $('filters').querySelector(`[data-g=${g}]`).focus()
+  } }, el('span', { class: g, style: 'display:flex' }, icon(g)), t[g], el('span', { class: 'count' }, String(g === 'all' ? rows.length : count(g))))))
+
+  const shown = rows.filter(r => (filter === 'all' || r.group === filter) && (!q || haystack(r).includes(q)))
+    .sort((a, b) => rowName(a).localeCompare(rowName(b), lang))
+  const list = rs => el('div', { class: 'list' }, ...rs.map(r => row(t, r)))
+  $('results').replaceChildren(...(!shown.length ? [el('div', { class: 'list' }, el('p', { class: 'empty', role: 'status' }, t.none))]
+    : !report ? [list(shown)]
+    : GROUPS.filter(g => shown.some(r => r.group === g)).map(g => el('section', {},
+        el('h2', {}, el('span', { class: g, style: 'display:flex' }, icon(g)), t[g]), el('p', { class: 'hint' }, t.hint[g]), list(shown.filter(r => r.group === g))))))
+
+  $('foot').replaceChildren(...t.foot.map(x => el('p', {}, x)), report ? el('p', {}, t.hidden(report.hidden)) : '', REPO ? el('p', {}, el('a', { href: REPO }, t.project)) : '')
+}
+
+$('lang').append(...Object.entries(T).map(([k, v]) => el('option', { value: k, lang: k }, v._)))
+$('lang').value = lang
+$('lang').onchange = e => { lang = e.target.value; try { localStorage.setItem('bune-lang', lang) } catch {} draw() }
+$('q').oninput = draw
+draw()
+</script>
+</body>
+</html>

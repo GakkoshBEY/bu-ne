@@ -1,0 +1,31 @@
+{
+  "id": "intel-driver-support-assistant",
+  "name": "Intel Driver & Support Assistant",
+  "publisher": "Intel",
+  "match": {
+    "exe": [
+      "DSAService.exe",
+      "DSAUpdateService.exe",
+      "DSATray.exe"
+    ],
+    "name": [
+      "DSAService",
+      "DSAUpdateService"
+    ]
+  },
+  "signer": [
+    "Intel Corporation"
+  ],
+  "verdict": "depends",
+  "what": {
+    "en": "Looks for new Intel drivers and tells you when there is one.",
+    "tr": "Yeni Intel sürücüsü var mı diye bakar, çıkınca haber verir."
+  },
+  "off": {
+    "en": "You no longer hear about new Intel drivers from this program. The drivers you have keep working.",
+    "tr": "Yeni Intel sürücülerini bu programdan öğrenemezsin. Kurulu sürücüler çalışmaya devam eder."
+  },
+  "sources": [
+    "https://community.intel.com/t5/Graphics/Why-is-dsaservice-exe-constantly-downloading-data/m-p/713144"
+  ]
+}

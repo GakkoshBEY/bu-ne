@@ -1,0 +1,28 @@
+{
+  "id": "adobe-acrotray",
+  "name": "Adobe AcroTray",
+  "publisher": "Adobe",
+  "match": {
+    "exe": [
+      "Acrotray.exe"
+    ],
+    "name": [
+      "Acrobat Assistant*"
+    ]
+  },
+  "signer": [
+    "Adobe Inc."
+  ],
+  "verdict": "safe",
+  "what": {
+    "en": "Helps Acrobat turn files from other programs into PDF.",
+    "tr": "Acrobat’ın başka programlardaki dosyaları PDF’ye çevirmesine yardım eder."
+  },
+  "off": {
+    "en": "You can still open and read PDF files. Acrobat starts the helper when it needs it.",
+    "tr": "PDF dosyalarını yine açıp okuyabilirsin. Acrobat gerektiğinde yardımcıyı kendi başlatır."
+  },
+  "sources": [
+    "https://community.adobe.com/t5/creative-cloud-services-discussions/how-can-i-disable-background-processes-and-services/td-p/11249554"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "canon-printer-survey",
+  "name": "Canon Inkjet Printer/Scanner Extended Survey Program",
+  "publisher": "Canon",
+  "match": {
+    "exe": [
+      "IJPLMSVC.EXE"
+    ],
+    "name": [
+      "IJPLMSVC"
+    ]
+  },
+  "signer": [
+    "Canon Inc."
+  ],
+  "verdict": "safe",
+  "what": {
+    "en": "Sends Canon information about how you use the printer, if you agreed to it during setup.",
+    "tr": "Kurulumda izin verdiysen yazıcıyı nasıl kullandığını Canon’a bildirir."
+  },
+  "off": {
+    "en": "Canon stops receiving usage data. Printing and scanning work as before.",
+    "tr": "Canon’a kullanım verisi gitmez. Yazdırma ve tarama eskisi gibi çalışır."
+  },
+  "sources": [
+    "https://support.usa.canon.com/kb/s/article/ART122556",
+    "https://ij.manual.canon/ij/webmanual/ScanUtility/W/LiDE%20220/1.1/EN/SU/su-730.html"
+  ]
+}

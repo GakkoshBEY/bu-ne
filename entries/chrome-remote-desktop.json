@@ -1,0 +1,28 @@
+{
+  "id": "chrome-remote-desktop",
+  "name": "Chrome Remote Desktop",
+  "publisher": "Google LLC",
+  "match": {
+    "exe": [
+      "remoting_host.exe"
+    ],
+    "name": [
+      "chromoting"
+    ]
+  },
+  "signer": [
+    "Google LLC"
+  ],
+  "verdict": "depends",
+  "what": {
+    "en": "Lets you reach this PC from another computer or phone.",
+    "tr": "Bu bilgisayara başka bir bilgisayardan ya da telefondan bağlanmanı sağlar."
+  },
+  "off": {
+    "en": "You can no longer connect to this PC from elsewhere. If you never set up remote access, find out who did.",
+    "tr": "Bu bilgisayara dışarıdan bağlanamazsın. Uzaktan erişimi sen kurmadıysan kimin kurduğunu öğren."
+  },
+  "sources": [
+    "https://support.google.com/chrome/answer/1649523"
+  ]
+}

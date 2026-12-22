@@ -1,0 +1,29 @@
+{
+  "id": "adobe-ccxprocess",
+  "name": "Adobe CCXProcess",
+  "publisher": "Adobe",
+  "match": {
+    "exe": [
+      "CCXProcess.exe"
+    ],
+    "name": [
+      "Adobe CCXProcess",
+      "CCXProcess"
+    ]
+  },
+  "signer": [
+    "Adobe Inc."
+  ],
+  "verdict": "safe",
+  "what": {
+    "en": "Feeds tutorials, templates and filters to Adobe programs such as Photoshop.",
+    "tr": "Photoshop gibi Adobe programlarına eğitim, şablon ve filtre getirir."
+  },
+  "off": {
+    "en": "Your Adobe programs still open. It may start again by itself when you open one of them.",
+    "tr": "Adobe programların yine açılır. Birini açtığında kendiliğinden yeniden başlayabilir."
+  },
+  "sources": [
+    "https://community.adobe.com/questions-606/ccxprocess-exe-do-i-need-two-at-startup-574297"
+  ]
+}

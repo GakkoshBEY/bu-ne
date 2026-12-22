@@ -1,0 +1,28 @@
+{
+  "id": "realtek-audio-service",
+  "name": "Realtek HD Audio Universal Service",
+  "publisher": "Realtek",
+  "match": {
+    "exe": [
+      "RtkAudUService64.exe"
+    ],
+    "name": [
+      "RtkAudUService",
+      "RtkAudioUniversalService"
+    ]
+  },
+  "signer": [],
+  "verdict": "depends",
+  "what": {
+    "en": "Runs the extras of the Realtek sound chip, such as noticing when you plug in headphones.",
+    "tr": "Realtek ses yongasının ek özelliklerini çalıştırır; örneğin kulaklık taktığını fark eder."
+  },
+  "off": {
+    "en": "Basic sound keeps working. Headphone detection and sound effects may stop.",
+    "tr": "Temel ses çalışır. Kulaklığı algılama ve ses efektleri durabilir."
+  },
+  "sources": [
+    "https://www.itechguides.com/rtkauduservice64-what-is-its-use-should-you-disable-it/",
+    "https://blog.gridinsoft.com/rtkauduservice64-exe/"
+  ]
+}

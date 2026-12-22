@@ -1,0 +1,30 @@
+{
+  "id": "xbox-gaming-services",
+  "name": "Gaming Services",
+  "publisher": "Microsoft Corporation",
+  "match": {
+    "exe": [
+      "GamingServices.exe",
+      "GamingServicesNet.exe"
+    ],
+    "name": [
+      "GamingServices",
+      "GamingServicesNet"
+    ]
+  },
+  "signer": [
+    "Microsoft Corporation"
+  ],
+  "verdict": "depends",
+  "what": {
+    "en": "Needed by the Xbox app and by Game Pass games on PC.",
+    "tr": "Xbox uygulaması ve bilgisayardaki Game Pass oyunları için gerekir."
+  },
+  "off": {
+    "en": "Game Pass games and online play through Xbox may stop working. If you use neither, you will not miss it.",
+    "tr": "Game Pass oyunları ve Xbox üzerinden çevrim içi oyun çalışmayabilir. İkisini de kullanmıyorsan yokluğunu fark etmezsin."
+  },
+  "sources": [
+    "https://learn.microsoft.com/en-us/answers/questions/4280673/what-is-gamingservicesnet-exe-gamingservices-exe-a"
+  ]
+}

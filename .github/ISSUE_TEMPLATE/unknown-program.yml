@@ -1,0 +1,24 @@
+name: What is this program?
+description: Ask about a program that is not in the dictionary yet / Sözlükte olmayan bir programı sor
+title: "What is: "
+labels: [unknown program]
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out folder paths and your account name. / Klasör yollarını ve hesap adını yazma.
+  - type: input
+    id: name
+    attributes:
+      label: Name and file name / Adı ve dosya adı
+      placeholder: jhi_service, jhi_service.exe
+    validations:
+      required: true
+  - type: input
+    id: signer
+    attributes:
+      label: Signed by / İmzalayan
+      description: The report shows it under "Where it starts from".
+  - type: textarea
+    id: known
+    attributes:
+      label: Anything you know about it, with a link if possible / Bildiklerin, varsa bağlantısı

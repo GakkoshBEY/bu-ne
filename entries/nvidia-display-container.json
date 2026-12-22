@@ -1,0 +1,28 @@
+{
+  "id": "nvidia-display-container",
+  "name": "NVIDIA Display Container",
+  "publisher": "NVIDIA",
+  "match": {
+    "exe": [
+      "NVDisplay.Container.exe"
+    ],
+    "name": [
+      "NVDisplay.ContainerLocalSystem"
+    ]
+  },
+  "signer": [
+    "NVIDIA Corporation"
+  ],
+  "verdict": "keep",
+  "what": {
+    "en": "Runs background parts of the NVIDIA graphics driver, the NVIDIA Control Panel among them.",
+    "tr": "NVIDIA ekran kartı sürücüsünün arka plan parçalarını çalıştırır; NVIDIA Denetim Masası da bunlardan biri."
+  },
+  "off": {
+    "en": "The NVIDIA Control Panel may not open or may disappear.",
+    "tr": "NVIDIA Denetim Masası açılmayabilir ya da kaybolabilir."
+  },
+  "sources": [
+    "https://www.nvidia.com/en-us/geforce/forums/game-ready-drivers/13/588116/nvidia-control-panel-not-found/"
+  ]
+}

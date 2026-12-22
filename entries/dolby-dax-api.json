@@ -1,0 +1,27 @@
+{
+  "id": "dolby-dax-api",
+  "name": "Dolby DAX API Service",
+  "publisher": "Dolby Laboratories",
+  "match": {
+    "exe": [
+      "DAX3API.exe"
+    ],
+    "name": [
+      "DolbyDAXAPI"
+    ]
+  },
+  "signer": [],
+  "verdict": "depends",
+  "what": {
+    "en": "Runs the Dolby sound effects that came with your PC, Dolby Atmos among them.",
+    "tr": "Bilgisayarla birlikte gelen Dolby ses efektlerini çalıştırır; Dolby Atmos da bunlardan biri."
+  },
+  "off": {
+    "en": "Sound still works, but Dolby effects may stop and the PC may sound different.",
+    "tr": "Ses çalışır ama Dolby efektleri durabilir, bilgisayarın sesi değişebilir."
+  },
+  "sources": [
+    "https://www.groovypost.com/explainer/what-is-dax3api-exe-and-why-is-it-running/",
+    "https://techaxiom.blog/dax3api-exe-what-is-it-uninstall-guide"
+  ]
+}

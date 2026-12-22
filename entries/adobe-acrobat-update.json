@@ -1,0 +1,30 @@
+{
+  "id": "adobe-acrobat-update",
+  "name": "Adobe Acrobat Update",
+  "publisher": "Adobe",
+  "match": {
+    "exe": [
+      "armsvc.exe",
+      "AdobeARM.exe"
+    ],
+    "name": [
+      "AdobeARMservice",
+      "Adobe Acrobat Update Task"
+    ]
+  },
+  "signer": [
+    "Adobe Inc."
+  ],
+  "verdict": "keep",
+  "what": {
+    "en": "Keeps Adobe Acrobat and Acrobat Reader up to date.",
+    "tr": "Adobe Acrobat ve Acrobat Reader’ı güncel tutar."
+  },
+  "off": {
+    "en": "Acrobat stops updating by itself, security fixes included. You would have to check for updates by hand.",
+    "tr": "Acrobat kendiliğinden güncellenmez; buna güvenlik düzeltmeleri de dâhil. Güncellemelere elle bakman gerekir."
+  },
+  "sources": [
+    "https://community.adobe.com/t5/creative-cloud-services-discussions/how-can-i-disable-background-processes-and-services/td-p/11249554"
+  ]
+}

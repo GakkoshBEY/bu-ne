@@ -1,0 +1,28 @@
+{
+  "id": "onedrive",
+  "name": "Microsoft OneDrive",
+  "publisher": "Microsoft Corporation",
+  "match": {
+    "exe": [
+      "OneDrive.exe"
+    ],
+    "name": [
+      "OneDrive"
+    ]
+  },
+  "signer": [
+    "Microsoft Corporation"
+  ],
+  "verdict": "depends",
+  "what": {
+    "en": "Backs up and syncs your files to Microsoft’s cloud. On many PCs this includes the Desktop and Documents folders.",
+    "tr": "Dosyalarını Microsoft’un bulutuna yedekler ve eşitler. Birçok bilgisayarda Masaüstü ve Belgeler klasörleri de buna dâhildir."
+  },
+  "off": {
+    "en": "Files stop syncing until you open OneDrive. Before turning it off, check that no file exists only in the cloud.",
+    "tr": "OneDrive’ı açana kadar dosyalar eşitlenmez. Kapatmadan önce yalnız bulutta duran bir dosyan var mı diye bak."
+  },
+  "sources": [
+    "https://support.microsoft.com/en-us/onedrive/turn-off-disable-or-uninstall-onedrive"
+  ]
+}

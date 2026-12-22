@@ -1,0 +1,26 @@
+{
+  "id": "utorrent",
+  "name": "uTorrent",
+  "publisher": "Rainberry",
+  "match": {
+    "exe": [
+      "uTorrent.exe"
+    ],
+    "name": [
+      "ut"
+    ]
+  },
+  "signer": [],
+  "verdict": "safe",
+  "what": {
+    "en": "Downloads and shares files over BitTorrent.",
+    "tr": "BitTorrent üzerinden dosya indirir ve paylaşır."
+  },
+  "off": {
+    "en": "Downloads and sharing pause until you open uTorrent. It has its own switch for this under Options > Preferences.",
+    "tr": "uTorrent’i açana kadar indirme ve paylaşım durur. Aynı düğme uygulamanın tercihlerinde de var."
+  },
+  "sources": [
+    "https://www.minitool.com/news/stop-utorrent-from-opening-on-startup.html"
+  ]
+}

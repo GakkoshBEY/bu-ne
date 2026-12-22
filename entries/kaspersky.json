@@ -1,0 +1,30 @@
+{
+  "id": "kaspersky",
+  "name": "Kaspersky",
+  "publisher": "Kaspersky",
+  "match": {
+    "exe": [
+      "avp.exe"
+    ],
+    "name": [
+      "AVP*"
+    ]
+  },
+  "signer": [
+    "Kaspersky Labs GmbH",
+    "AO Kaspersky Lab"
+  ],
+  "verdict": "keep",
+  "what": {
+    "en": "Antivirus program.",
+    "tr": "Virüsten koruma programı."
+  },
+  "off": {
+    "en": "The PC is not protected until you open Kaspersky yourself. If you want to stop using it, uninstall it instead, so that Windows Security can take over.",
+    "tr": "Kaspersky’yi kendin açana kadar bilgisayar korunmaz. Kullanmak istemiyorsan kapatmak yerine kaldır; o zaman korumayı Windows Güvenliği üstlenir."
+  },
+  "sources": [
+    "https://support.kaspersky.com/us/kav21/200947",
+    "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-compatibility"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "cloudflare-warp",
+  "name": "Cloudflare WARP",
+  "publisher": "Cloudflare, Inc.",
+  "match": {
+    "exe": [
+      "Cloudflare WARP.exe",
+      "warp-svc.exe"
+    ],
+    "name": [
+      "CloudflareWARP"
+    ]
+  },
+  "signer": [
+    "Cloudflare, Inc."
+  ],
+  "verdict": "depends",
+  "what": {
+    "en": "Sends your internet traffic through Cloudflare, much like a VPN.",
+    "tr": "İnternet trafiğini VPN’e benzer biçimde Cloudflare üzerinden geçirir."
+  },
+  "off": {
+    "en": "WARP does not protect your connection until you open it. The internet itself keeps working. On a work PC, ask your IT team first.",
+    "tr": "Sen açana kadar WARP bağlantını korumaz. İnternet çalışmaya devam eder. İş bilgisayarındaysan önce bilgi işlem birimine sor."
+  },
+  "sources": [
+    "https://developers.cloudflare.com/warp-client/"
+  ]
+}

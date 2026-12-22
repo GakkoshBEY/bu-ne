@@ -1,0 +1,28 @@
+{
+  "id": "steam",
+  "name": "Steam",
+  "publisher": "Valve",
+  "match": {
+    "exe": [
+      "steam.exe"
+    ],
+    "name": [
+      "Steam"
+    ]
+  },
+  "signer": [
+    "Valve Corp."
+  ],
+  "verdict": "safe",
+  "what": {
+    "en": "Game store and game launcher.",
+    "tr": "Oyun mağazası ve oyun başlatıcısı."
+  },
+  "off": {
+    "en": "Steam opens only when you open it or start one of its games. Game updates wait until then.",
+    "tr": "Steam yalnız sen açınca ya da bir Steam oyunu başlatınca açılır. Oyun güncellemeleri o zamana kadar bekler."
+  },
+  "sources": [
+    "https://help.steampowered.com/en/faqs/view/6089-6768-F7FB-C46F"
+  ]
+}

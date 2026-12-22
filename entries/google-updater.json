@@ -1,0 +1,25 @@
+{
+  "id": "google-updater",
+  "name": "Google Updater",
+  "publisher": "Google LLC",
+  "match": {
+    "name": [
+      "GoogleUpdater*"
+    ]
+  },
+  "signer": [
+    "Google LLC"
+  ],
+  "verdict": "keep",
+  "what": {
+    "en": "Keeps Chrome and other Google programs up to date.",
+    "tr": "Chrome’u ve öbür Google programlarını güncel tutar."
+  },
+  "off": {
+    "en": "Google programs may stop getting updates, security fixes included. It removes itself once no Google program is left.",
+    "tr": "Google programları güncelleme alamayabilir; buna güvenlik düzeltmeleri de dâhil. Bilgisayarda Google programı kalmayınca kendini kaldırır."
+  },
+  "sources": [
+    "https://chromium.googlesource.com/chromium/src/+/main/docs/updater/user_manual.md"
+  ]
+}

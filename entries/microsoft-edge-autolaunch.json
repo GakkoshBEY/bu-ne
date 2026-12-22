@@ -1,0 +1,26 @@
+{
+  "id": "microsoft-edge-autolaunch",
+  "name": "Microsoft Edge startup boost",
+  "publisher": "Microsoft Corporation",
+  "match": {
+    "name": [
+      "MicrosoftEdgeAutoLaunch_*"
+    ]
+  },
+  "signer": [
+    "Microsoft Corporation"
+  ],
+  "verdict": "safe",
+  "what": {
+    "en": "Keeps a small part of the Edge browser running in the background so that Edge opens faster.",
+    "tr": "Edge tarayıcısının küçük bir parçasını arka planda açık tutar; böylece Edge daha hızlı açılır."
+  },
+  "off": {
+    "en": "Edge still works; it only opens a little slower the first time. Edge has its own switch for this under Settings > System and performance.",
+    "tr": "Edge yine çalışır, yalnız ilk açılışı biraz yavaşlar. Edge’in ayarlarında, sistem bölümünde de bunun bir düğmesi var."
+  },
+  "sources": [
+    "https://support.microsoft.com/en-us/edge/get-help-with-startup-boost",
+    "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/startupboostenabled"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "samsung-usb-driver",
+  "name": "Samsung USB Driver",
+  "publisher": "Samsung Electronics",
+  "match": {
+    "exe": [
+      "ss_conn_service.exe",
+      "ss_conn_service2.exe"
+    ],
+    "name": [
+      "ss_conn_service",
+      "ss_conn_service2"
+    ]
+  },
+  "signer": [
+    "Samsung Electronics CO., LTD."
+  ],
+  "verdict": "depends",
+  "what": {
+    "en": "Comes with the driver that connects Samsung phones to the PC by cable.",
+    "tr": "Samsung telefonları kabloyla bilgisayara bağlayan sürücüyle birlikte gelir."
+  },
+  "off": {
+    "en": "Your phone may not be recognised when you plug it in. If you no longer use a Samsung phone with this PC, you do not need it.",
+    "tr": "Telefonu taktığında bilgisayar tanımayabilir. Bu bilgisayarda artık Samsung telefon kullanmıyorsan gerek yok."
+  },
+  "sources": [
+    "https://developer.samsung.com/android-usb-driver"
+  ]
+}

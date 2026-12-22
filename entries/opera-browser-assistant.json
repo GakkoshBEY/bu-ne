@@ -1,0 +1,29 @@
+{
+  "id": "opera-browser-assistant",
+  "name": "Opera Browser Assistant",
+  "publisher": "Opera",
+  "match": {
+    "exe": [
+      "browser_assistant.exe"
+    ],
+    "name": [
+      "Opera Browser Assistant",
+      "Opera GX Browser Assistant"
+    ]
+  },
+  "signer": [
+    "Opera Norway AS"
+  ],
+  "verdict": "safe",
+  "what": {
+    "en": "A background helper that comes with the Opera browser. It shows notifications and quick shortcuts.",
+    "tr": "Opera tarayıcısıyla gelen arka plan yardımcısı. Bildirim ve hızlı kısayol gösterir."
+  },
+  "off": {
+    "en": "Opera still works. An Opera update may bring the helper back.",
+    "tr": "Opera yine çalışır. Bir Opera güncellemesi yardımcıyı geri getirebilir."
+  },
+  "sources": [
+    "https://forums.opera.com/topic/89832/browser-assistant-what-is-that"
+  ]
+}

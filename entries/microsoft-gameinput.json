@@ -1,0 +1,28 @@
+{
+  "id": "microsoft-gameinput",
+  "name": "Microsoft GameInput",
+  "publisher": "Microsoft Corporation",
+  "match": {
+    "exe": [
+      "GameInputRedistService.exe"
+    ],
+    "name": [
+      "GameInputRedistService"
+    ]
+  },
+  "signer": [
+    "Microsoft Corporation"
+  ],
+  "verdict": "unknown",
+  "what": {
+    "en": "Part of GameInput, the system some games use to read controllers, keyboards and mice.",
+    "tr": "Bazı oyunların oyun kolu, klavye ve fareyi okumak için kullandığı GameInput’un parçası."
+  },
+  "off": {
+    "en": "We have not found a source that says what happens. A game that uses GameInput may stop seeing your controller.",
+    "tr": "Kapatınca ne olduğunu söyleyen bir kaynak bulamadık. GameInput kullanan bir oyun, oyun kolunu görmeyebilir."
+  },
+  "sources": [
+    "https://learn.microsoft.com/en-us/gaming/gdk/docs/features/common/input/overviews/input-overview"
+  ]
+}

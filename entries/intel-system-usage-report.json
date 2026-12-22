@@ -1,0 +1,30 @@
+{
+  "id": "intel-system-usage-report",
+  "name": "Intel System Usage Report",
+  "publisher": "Intel",
+  "match": {
+    "exe": [
+      "SurSvc.exe",
+      "esrv_svc.exe"
+    ],
+    "name": [
+      "SystemUsageReportSvc_*",
+      "ESRV_SVC_*"
+    ]
+  },
+  "signer": [
+    "Intel Corporation"
+  ],
+  "verdict": "safe",
+  "what": {
+    "en": "Collects information about how the PC is used for the Intel Computing Improvement Program, which you can join or leave.",
+    "tr": "Bilgisayarın nasıl kullanıldığına dair bilgi toplar. Katılıp ayrılabildiğin “Intel Computing Improvement Program” için çalışır."
+  },
+  "off": {
+    "en": "Intel stops receiving usage data. Drivers and Intel’s update tool keep working without it.",
+    "tr": "Intel’e kullanım verisi gitmez. Sürücüler ve Intel’in güncelleme aracı onsuz da çalışır."
+  },
+  "sources": [
+    "https://community.intel.com/t5/Graphics/Intel-R-System-Usage-Report-uses-a-ton-of-CPU/td-p/1592284"
+  ]
+}

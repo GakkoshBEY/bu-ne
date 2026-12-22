@@ -1,0 +1,26 @@
+{
+  "id": "epic-games-launcher",
+  "name": "Epic Games Launcher",
+  "publisher": "Epic Games",
+  "match": {
+    "exe": [
+      "EpicGamesLauncher.exe"
+    ],
+    "name": [
+      "EpicGamesLauncher"
+    ]
+  },
+  "signer": [],
+  "verdict": "safe",
+  "what": {
+    "en": "Game store and launcher for Fortnite and other games bought from Epic.",
+    "tr": "Fortnite’ın ve Epic’ten alınan oyunların mağazası ve başlatıcısı."
+  },
+  "off": {
+    "en": "The launcher opens only when you open it or start one of its games. It has its own switch for this in Settings.",
+    "tr": "Başlatıcı yalnız sen açınca ya da bir Epic oyunu başlatınca açılır. Aynı düğme kendi ayarlarında da var."
+  },
+  "sources": [
+    "https://www.epicgames.com/help/c-32735058/c-36403860/how-to-stop-the-epic-games-launcher-from-running-on-pc-startup-a17902633"
+  ]
+}

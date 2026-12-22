@@ -1,0 +1,29 @@
+{
+  "id": "ea-app",
+  "name": "EA app",
+  "publisher": "Electronic Arts",
+  "match": {
+    "exe": [
+      "EALauncher.exe",
+      "EADesktop.exe"
+    ],
+    "name": [
+      "EADM"
+    ]
+  },
+  "signer": [
+    "Electronic Arts, Inc."
+  ],
+  "verdict": "safe",
+  "what": {
+    "en": "Game store and launcher for EA games such as EA SPORTS FC, Battlefield and The Sims.",
+    "tr": "EA SPORTS FC, Battlefield, The Sims gibi EA oyunlarının mağazası ve başlatıcısı."
+  },
+  "off": {
+    "en": "The EA app opens only when you open it or start an EA game. The app has its own switch for this in Settings; an update may turn it back on.",
+    "tr": "EA uygulaması yalnız sen açınca ya da bir EA oyunu başlatınca açılır. Aynı düğme uygulamanın ayarlarında da var; bir güncelleme onu yeniden açabilir."
+  },
+  "sources": [
+    "https://forums.ea.com/discussions/ea-app-general-discussion-en/ea-app-on-startup-/13215597"
+  ]
+}

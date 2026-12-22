@@ -1,0 +1,30 @@
+{
+  "id": "adguard",
+  "name": "AdGuard",
+  "publisher": "AdGuard",
+  "match": {
+    "exe": [
+      "Adguard.exe",
+      "AdguardSvc.exe"
+    ],
+    "name": [
+      "Adguard",
+      "Adguard Service"
+    ]
+  },
+  "signer": [
+    "Adguard Software Limited"
+  ],
+  "verdict": "keep",
+  "what": {
+    "en": "Blocks ads, trackers and harmful sites in browsers and other programs.",
+    "tr": "Tarayıcılarda ve öbür programlarda reklamları, izleyicileri ve zararlı siteleri engeller."
+  },
+  "off": {
+    "en": "Ads and trackers are not blocked until you open AdGuard yourself.",
+    "tr": "AdGuard’ı kendin açana kadar reklamlar ve izleyiciler engellenmez."
+  },
+  "sources": [
+    "https://adguard.com/kb/adguard-for-windows/settings/app-settings/"
+  ]
+}

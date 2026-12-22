@@ -1,0 +1,28 @@
+{
+  "id": "java-update",
+  "name": "Java Update Scheduler",
+  "publisher": "Oracle",
+  "match": {
+    "exe": [
+      "jusched.exe"
+    ],
+    "name": [
+      "SunJavaUpdateSched"
+    ]
+  },
+  "signer": [
+    "Oracle America, Inc."
+  ],
+  "verdict": "depends",
+  "what": {
+    "en": "Checks for a new version of Java and tells you about it.",
+    "tr": "Java’nın yeni sürümü çıktı mı diye bakar ve haber verir."
+  },
+  "off": {
+    "en": "Programs that use Java still run, but you no longer hear about Java updates. Oracle recommends keeping it on. If nothing you use needs Java, removing Java is the cleaner choice.",
+    "tr": "Java kullanan programlar çalışır ama Java güncellemelerinden haberin olmaz. Oracle açık kalmasını öneriyor. Java’ya ihtiyaç duyan bir programın yoksa Java’yı kaldırmak daha temiz olur."
+  },
+  "sources": [
+    "https://www.java.com/en/download/help/java_update.html"
+  ]
+}

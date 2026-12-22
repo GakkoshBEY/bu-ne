@@ -1,0 +1,28 @@
+{
+  "id": "riot-client",
+  "name": "Riot Client",
+  "publisher": "Riot Games",
+  "match": {
+    "exe": [
+      "RiotClientServices.exe"
+    ],
+    "name": [
+      "RiotClient"
+    ]
+  },
+  "signer": [
+    "Riot Games, Inc."
+  ],
+  "verdict": "safe",
+  "what": {
+    "en": "Launcher for VALORANT, League of Legends and other Riot games.",
+    "tr": "VALORANT, League of Legends ve öbür Riot oyunlarının başlatıcısı."
+  },
+  "off": {
+    "en": "It opens only when you open it or start a Riot game. It is separate from Vanguard, the anti-cheat.",
+    "tr": "Yalnız sen açınca ya da bir Riot oyunu başlatınca açılır. Hile koruması Vanguard’dan ayrıdır."
+  },
+  "sources": [
+    "https://www.itechguides.com/how-to-stop-riot-client-from-running-in-the-background/"
+  ]
+}

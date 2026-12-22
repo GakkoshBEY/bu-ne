@@ -1,0 +1,28 @@
+{
+  "id": "discord",
+  "name": "Discord",
+  "publisher": "Discord Inc.",
+  "match": {
+    "exe": [
+      "Discord.exe"
+    ],
+    "name": [
+      "Discord"
+    ]
+  },
+  "signer": [
+    "Discord Inc."
+  ],
+  "verdict": "safe",
+  "what": {
+    "en": "Voice, video and text chat app.",
+    "tr": "Sesli, görüntülü ve yazılı sohbet uygulaması."
+  },
+  "off": {
+    "en": "Discord no longer opens by itself. You get messages and calls on this PC only after you open it. You can also turn this off inside Discord, under Windows Settings.",
+    "tr": "Discord kendiliğinden açılmaz. Bu bilgisayarda mesaj ve aramalar ancak sen açınca gelir. Aynı ayar Discord’un içinde, Windows Ayarları bölümünde de var."
+  },
+  "sources": [
+    "https://support.discord.com/hc/en-us/articles/211339918-How-do-I-disable-auto-start-on-launch"
+  ]
+}

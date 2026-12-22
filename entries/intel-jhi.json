@@ -1,0 +1,28 @@
+{
+  "id": "intel-jhi",
+  "name": "Intel Dynamic Application Loader Host Interface",
+  "publisher": "Intel",
+  "match": {
+    "exe": [
+      "jhi_service.exe"
+    ],
+    "name": [
+      "jhi_service"
+    ]
+  },
+  "signer": [
+    "Intel Corporation"
+  ],
+  "verdict": "unknown",
+  "what": {
+    "en": "Lets Windows programs talk to small trusted programs that run inside Intel’s chip.",
+    "tr": "Windows programlarının, Intel yongasının içinde çalışan küçük ve güvenli programlarla konuşmasını sağlar."
+  },
+  "off": {
+    "en": "We have not found a source that says which programs would stop working, so we do not advise turning it off.",
+    "tr": "Hangi programların duracağını söyleyen bir kaynak bulamadık; bu yüzden kapatmanı önermiyoruz."
+  },
+  "sources": [
+    "https://www.intel.com/content/www/us/en/docs/dynamic-application-loader/developer-guide/1-0/host-interface-service.html"
+  ]
+}

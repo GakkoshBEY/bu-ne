@@ -1,0 +1,28 @@
+{
+  "id": "google-drive",
+  "name": "Google Drive for desktop",
+  "publisher": "Google LLC",
+  "match": {
+    "exe": [
+      "GoogleDriveFS.exe"
+    ],
+    "name": [
+      "GoogleDriveFS"
+    ]
+  },
+  "signer": [
+    "Google LLC"
+  ],
+  "verdict": "depends",
+  "what": {
+    "en": "Shows your Google Drive files in File Explorer and keeps them in sync.",
+    "tr": "Google Drive dosyalarını Dosya Gezgini’nde gösterir ve eşitler."
+  },
+  "off": {
+    "en": "Files stop syncing until you open Drive yourself. Changes you make in the meantime wait on this PC.",
+    "tr": "Drive’ı kendin açana kadar dosyalar eşitlenmez. Bu arada yaptığın değişiklikler bu bilgisayarda bekler."
+  },
+  "sources": [
+    "https://support.google.com/drive/answer/10838124"
+  ]
+}

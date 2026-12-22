@@ -1,0 +1,28 @@
+{
+  "id": "adobe-update-service",
+  "name": "Adobe Update Service",
+  "publisher": "Adobe",
+  "match": {
+    "exe": [
+      "AdobeUpdateService.exe"
+    ],
+    "name": [
+      "AdobeUpdateService"
+    ]
+  },
+  "signer": [
+    "Adobe Inc."
+  ],
+  "verdict": "depends",
+  "what": {
+    "en": "Updates the programs you installed through Creative Cloud.",
+    "tr": "Creative Cloud ile kurduğun programları günceller."
+  },
+  "off": {
+    "en": "Photoshop, Premiere and the like stop updating in the background. You can still update them from the Creative Cloud app.",
+    "tr": "Photoshop, Premiere gibi programlar arka planda güncellenmez. Creative Cloud uygulamasından yine güncelleyebilirsin."
+  },
+  "sources": [
+    "https://community.adobe.com/t5/creative-cloud-services-discussions/how-can-i-disable-background-processes-and-services/td-p/11249554"
+  ]
+}

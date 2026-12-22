@@ -1,0 +1,28 @@
+{
+  "id": "intel-presentmon",
+  "name": "Intel PresentMon Service",
+  "publisher": "Intel",
+  "match": {
+    "exe": [
+      "PresentMonService.exe"
+    ],
+    "name": [
+      "PresentMon*"
+    ]
+  },
+  "signer": [
+    "Intel Corporation"
+  ],
+  "verdict": "depends",
+  "what": {
+    "en": "Measures frame rate, temperature and power use of the graphics card for programs that show them on screen.",
+    "tr": "Ekranda FPS gösteren programlar için ekran kartının kare hızını, sıcaklığını ve güç kullanımını ölçer."
+  },
+  "off": {
+    "en": "Programs that read their numbers from it can no longer show them. Games run as before.",
+    "tr": "Sayıları buradan okuyan programlar artık gösteremez. Oyunlar eskisi gibi çalışır."
+  },
+  "sources": [
+    "https://github.com/GameTechDev/PresentMon"
+  ]
+}
