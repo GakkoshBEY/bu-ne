@@ -1,4 +1,5 @@
-// Checks every file in entries/ and writes dist/index.html (the public dictionary).
+// Checks every file in entries/, then writes the public dictionary (dist/index.html)
+// and the scanner as one double-click file (dist/bu-ne.cmd).
 //   node tools/build.mjs           check and build
 //   node tools/build.mjs --check   check only
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
@@ -40,6 +41,7 @@ export function validate(files) {
 
     const isHttps = s => { try { return new URL(s).protocol === 'https:' } catch { return false } }
     if (!Array.isArray(e.sources) || !e.sources.length || !e.sources.every(isHttps)) fail('"sources" needs at least one https link')
+    if (text.includes('BUNE_DATA')) fail('contains the reserved word BUNE_DATA')
     if (/[a-z]:\\+users\\/i.test(text)) fail('contains a path from a personal computer, please remove it')
 
     let count = 0
@@ -66,9 +68,22 @@ export function readEntries() {
     .map(file => ({ file, text: readFileSync(new URL(file, dir), 'utf8') }))
 }
 
-// scan/bune.ps1 fills the same placeholder the same way.
+// The placeholder stays after the entries, because the scanner adds its list there.
 export const render = (page, entries) =>
-  page.replace('/*BUNE_DATA*/', () => `window.ENTRIES=${JSON.stringify(entries).replaceAll('<', '\\u003c')};`)
+  page.replace('/*BUNE_DATA*/', () => `window.ENTRIES=${JSON.stringify(entries).replaceAll('<', '\\u003c')};/*BUNE_DATA*/`)
+
+// One plain-text file: cmd runs the first lines and stops at "exit"; PowerShell reads the rest.
+export const singleFile = (script, page) => `@echo off
+rem Bu Ne? - shows what starts with your Windows. It only reads, and it sends nothing.
+rem Everything it does is in this file, as plain text. Source: https://github.com/GakkoshBEY/bu-ne
+set "BUNE_FILE=%~f0"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$p = [IO.File]::ReadAllText($env:BUNE_FILE, [Text.Encoding]::UTF8) -split '\\r?\\n:: bune (?:script|page)\\r?\\n'; & ([scriptblock]::Create($p[1])) -Page $p[2] %*"
+if errorlevel 1 pause
+exit /b
+:: bune script
+${script}
+:: bune page
+${page}`.replace(/\r?\n/g, '\r\n')
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const files = readEntries()
@@ -81,7 +96,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   if (!process.argv.includes('--check')) {
     const page = readFileSync(new URL('site/index.html', root), 'utf8')
     mkdirSync(new URL('dist/', root), { recursive: true })
-    writeFileSync(new URL('dist/index.html', root), render(page, files.map(f => JSON.parse(f.text))))
-    console.log('dist/index.html written')
+    const full = render(page, files.map(f => JSON.parse(f.text)))
+    writeFileSync(new URL('dist/index.html', root), full)
+    writeFileSync(new URL('dist/bu-ne.cmd', root), singleFile(readFileSync(new URL('scan/bune.ps1', root), 'utf8'), full))
+    console.log('dist/index.html and dist/bu-ne.cmd written')
   }
 }

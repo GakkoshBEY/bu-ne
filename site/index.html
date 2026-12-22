@@ -78,6 +78,7 @@ details[open] .arrow{transform:rotate(180deg)}
 .note svg{margin-top:.15em}
 textarea{width:100%;height:11rem;font:.8125rem/1.5 "Cascadia Mono",Consolas,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.75rem;resize:vertical;margin:.5rem 0}
 .btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:.5rem .95rem;font-weight:600;cursor:pointer}
+.try{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;margin-top:1.25rem}.try .btn{text-decoration:none;padding:.65rem 1.15rem}.try span{color:var(--soft);max-width:46ch;font-size:.9375rem}
 .btn:hover{filter:brightness(1.12)}.btn:active{filter:brightness(.92)}
 .empty{padding:2rem 1.1rem;color:var(--soft)}
 footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);color:var(--soft);display:grid;gap:.4rem;font-size:.9375rem}
@@ -100,6 +101,7 @@ footer p{max-width:75ch}
   <main>
     <h1 id="title"></h1>
     <p class="lead" id="lead"></p>
+    <div class="try" id="try"><a class="btn" id="get" href="bu-ne.cmd" download></a><span><span id="getnote"></span> <a id="safe"></a></span></div>
     <div class="layout">
       <aside>
         <input id="q" type="search" autocomplete="off" spellcheck="false">
@@ -179,12 +181,15 @@ const T = {
     howRun: 'Press Ctrl + Shift + Esc, open Startup apps, select it and choose Disable. You can enable it again in the same place.',
     howService: 'This is a Windows service. Use the program’s own settings first. Otherwise open the Services app, open its properties and set Startup type to Manual. Set it back to Automatic to undo.',
     howTask: 'Open Task Scheduler, find it by name, right-click and choose Disable. You can enable it again in the same place.',
-    kind: { run: 'Startup app', folder: 'Startup folder', service: 'Service', task: 'Scheduled task' }, isOff: 'off', signedBy: 'signed by', notSigned: 'not signed', noFile: 'file not found',
+    howOnce: 'It runs one time at the next start, then Windows removes it from the list. You do not need to do anything.',
+    kind: { run: 'Startup app', folder: 'Startup folder', service: 'Service', task: 'Scheduled task', store: 'Microsoft Store app', once: 'Runs one time' }, isOff: 'off', signedBy: 'signed by', notSigned: 'not signed', noFile: 'file not found',
     mismatch: 'This may be another program using the same name, or an old version. Scan the file with your antivirus before you trust it.',
     unsigned: 'The file carries no signature, so Windows cannot tell who made it. Small programs are often like this; it is not proof of harm.',
     nobody: 'Nobody has described this program yet.', add: 'Do you know what it is? Fill this in and send it to the project:', copy: 'Copy', copied: 'Copied', copyFail: 'Press Ctrl + C to copy', propose: 'Send on GitHub',
+    safeLink: 'What exactly does it do?', safeId: 'is-it-safe',
+    get: 'Check your own PC', getNote: 'One small file for Windows. Download it and double-click: it only reads and sends nothing.',
     none: 'No program matches. Try the file name, for example Discord.exe.', noTr: '',
-    foot: ['This is advice written by volunteers, not a guarantee. If something stops working, turn it on again in the same place.'], hidden: n => `${n} items that belong to Windows are not shown. Startup apps from the Microsoft Store and services that run inside svchost.exe are not checked.`, project: 'Project page' },
+    foot: ['This is advice written by volunteers, not a guarantee. If something stops working, turn it on again in the same place.'], hidden: n => `${n} items made and signed by Microsoft are not shown, because the dictionary does not cover them yet. Drivers and browser extensions are not checked.`, project: 'Project page' },
   tr: { _: 'Türkçe', lang: 'Dil', search: 'Program ya da dosya adı ara', filter: 'Göster', all: 'Hepsi',
     safe: 'Kapatabilirsin', depends: 'Kullanıyorsan açık kalsın', keep: 'Açık kalsın', unknown: 'Bilinmiyor', alert: 'Bir göz at', gone: 'Kalıntılar', off: 'Zaten kapalı',
     hint: { alert: 'Adı bildiğimiz bir programla aynı ama dosyada yapımcısının imzası yok.', safe: 'Bilgisayarın da programın kendisi de çalışmaya devam eder.',
@@ -196,12 +201,15 @@ const T = {
     howRun: 'Ctrl + Shift + Esc’e bas, Başlangıç uygulamaları’nı aç, programı seç ve Devre dışı bırak’a tıkla. Aynı yerden geri açabilirsin.',
     howService: 'Bu bir Windows hizmeti. Önce programın kendi ayarlarına bak. Orada yoksa Hizmetler uygulamasını aç, özelliklerine gir ve Başlangıç türünü El ile yap. Geri almak için yeniden Otomatik seç.',
     howTask: 'Görev Zamanlayıcı’yı aç, adıyla bul, sağ tıkla ve Devre dışı bırak’ı seç. Aynı yerden geri açabilirsin.',
-    kind: { run: 'Başlangıç uygulaması', folder: 'Başlangıç klasörü', service: 'Hizmet', task: 'Zamanlanmış görev' }, isOff: 'kapalı', signedBy: 'imzalayan:', notSigned: 'imzasız', noFile: 'dosya bulunamadı',
+    howOnce: 'Bir sonraki açılışta tek sefer çalışır, sonra Windows onu listeden siler. Bir şey yapmana gerek yok.',
+    kind: { run: 'Başlangıç uygulaması', folder: 'Başlangıç klasörü', service: 'Hizmet', task: 'Zamanlanmış görev', store: 'Microsoft Store uygulaması', once: 'Tek sefer çalışır' }, isOff: 'kapalı', signedBy: 'imzalayan:', notSigned: 'imzasız', noFile: 'dosya bulunamadı',
     mismatch: 'Aynı adı kullanan başka bir program ya da eski bir sürüm olabilir. Güvenmeden önce dosyayı virüs programınla tara.',
     unsigned: 'Dosyada imza yok; bu yüzden Windows onu kimin yaptığını söyleyemiyor. Küçük programlarda sık görülür, zararlı olduğunu göstermez.',
     nobody: 'Bu programı henüz kimse anlatmamış.', add: 'Ne olduğunu biliyor musun? Şunu doldurup projeye gönder:', copy: 'Kopyala', copied: 'Kopyalandı', copyFail: 'Kopyalamak için Ctrl + C’ye bas', propose: 'GitHub’da gönder',
+    safeLink: 'Tam olarak ne yapıyor?', safeId: 'güvenli-mi',
+    get: 'Kendi bilgisayarına bak', getNote: 'Windows için tek, küçük bir dosya. İndir, çift tıkla. Yalnız okur, hiçbir yere bir şey göndermez.',
     none: 'Eşleşen program yok. Dosya adını dene, örneğin Discord.exe.', noTr: 'Bu kayıt henüz Türkçeye çevrilmemiş.',
-    foot: ['Buradaki öneriler gönüllülerin yazdığı tavsiyelerdir, garanti değildir. Bir şey çalışmaz olursa aynı yerden yeniden aç.'], hidden: n => `Windows’un kendi parçası olan ${n} öge gösterilmiyor. Microsoft Store’dan gelen başlangıç uygulamalarına ve svchost.exe içinde çalışan hizmetlere bakılmıyor.`, project: 'Proje sayfası' },
+    foot: ['Buradaki öneriler gönüllülerin yazdığı tavsiyelerdir, garanti değildir. Bir şey çalışmaz olursa aynı yerden yeniden aç.'], hidden: n => `Microsoft’un yaptığı ve imzaladığı ${n} öge gösterilmiyor, çünkü sözlükte henüz yoklar. Sürücülere ve tarayıcı eklentilerine bakılmıyor.`, project: 'Proje sayfası' },
 }
 const ICON = {
   safe: 'M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M8.5 12.2l2.4 2.4 4.6-4.9', depends: 'M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M12 8v4.2l2.8 1.8',
@@ -249,8 +257,8 @@ function row(t, r) {
   const e = r.entry, say = o => o[lang] || o.en
   const checks = new Set(r.items.map(i => i.check))
   const publisher = e ? e.publisher : r.items[0].publisher
-  const kinds = new Set(r.items.filter(i => i.enabled && i.check !== 'missing').map(i => i.kind === 'folder' ? 'run' : i.kind))
-  const mayTurnOff = r.group === 'safe' || r.group === 'depends'
+  const kinds = new Set(r.items.filter(i => i.enabled && i.check !== 'missing').map(i => i.kind === 'folder' || i.kind === 'store' ? 'run' : i.kind))
+  const mayTurnOff = r.group === 'safe' || r.group === 'depends' || kinds.has('once')
   return el('details', {},
     el('summary', {},
       el('span', { class: 'name' }, rowName(r), publisher && publisher !== rowName(r) ? el('small', {}, publisher) : ''),
@@ -265,7 +273,7 @@ function row(t, r) {
       r.items.length ? el('div', {}, el('b', {}, t.where), el('ul', { class: 'found' }, ...r.items.map(i => el('li', {}, `${t.kind[i.kind]}: ${i.name} `,
         el('span', {}, '(' + [i.exe, i.check === 'missing' ? t.noFile : i.signer ? `${t.signedBy} ${i.signer}` : t.notSigned, i.enabled ? '' : t.isOff].filter(Boolean).join(', ') + ')'))))) : '',
       e ? el('div', {}, el('b', {}, t.source), el('ul', {}, ...e.sources.map(s => el('li', {}, el('a', { href: s, target: '_blank', rel: 'noreferrer' }, new URL(s).hostname.replace(/^www\./, '')))))) : '',
-      !e && !checks.has('missing') ? unknownBox(t, r.items[0]) : ''))
+      !e && !checks.has('missing') && r.items[0].kind !== 'once' ? unknownBox(t, r.items[0]) : ''))
 }
 
 function draw() {
@@ -278,6 +286,11 @@ function draw() {
   $('filters').setAttribute('aria-label', t.filter)
   $('title').textContent = report ? t.rTitle(rows.length - count('gone') - count('off')) : t.title
   $('lead').textContent = report ? t.rLead(count('safe')) : t.lead(entries.length)
+  $('try').hidden = Boolean(report)
+  $('get').textContent = t.get
+  $('getnote').textContent = t.getNote
+  $('safe').textContent = t.safeLink
+  $('safe').href = `${REPO}#${t.safeId}`
   document.title = `Bu Ne? ${$('title').textContent}`
 
   $('filters').replaceChildren(...['all', ...GROUPS.filter(count)].map(g => el('button', { type: 'button', 'aria-pressed': String(filter === g), 'data-g': g, onclick: () => {

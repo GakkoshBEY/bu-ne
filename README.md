@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://gakkoshbey.github.io/bu-ne/"><b>Open the dictionary</b></a> ·
-  <a href="https://github.com/GakkoshBEY/bu-ne/archive/refs/heads/main.zip"><b>Download the scanner</b></a> ·
+  <a href="https://gakkoshbey.github.io/bu-ne/bu-ne.cmd"><b>Download the scanner</b></a> ·
   <a href="CONTRIBUTING.md"><b>Add a program</b></a>
 </p>
 
@@ -35,21 +35,39 @@ It has two parts:
 
 ## Check your PC
 
-You need Windows 10 or 11. There is nothing to install.
+You need Windows 10 or 11. There is nothing to install or unzip.
 
-1. [Download the ZIP](https://github.com/GakkoshBEY/bu-ne/archive/refs/heads/main.zip) and extract it.
-2. Double-click `bune.cmd`. Windows may ask you to confirm, because the file came from the internet.
-3. The report opens in your browser after about ten seconds.
+1. Download [`bu-ne.cmd`](https://gakkoshbey.github.io/bu-ne/bu-ne.cmd).
+2. Double-click it. The report opens in your browser after about ten seconds.
 
-The scanner:
+Your browser or Windows may warn you, because the file is new and not signed with a paid certificate. It is plain text: right-click it and open it in Notepad to read everything it does before you run it.
 
-- **only reads.** It never turns off, deletes or changes anything. You decide, and the report tells you where the switch is.
-- **sends nothing.** The report is one file in your Temp folder. (While checking signatures, Windows may refresh its own certificate list, as it always does.)
-- **leaves you out of it.** Folder paths, your account name and your PC name do not go into the report.
+## Is it safe?
 
-The whole scanner is one script you can read: [`scan/bune.ps1`](scan/bune.ps1).
+You should not have to take our word for it. The scanner is about 200 lines of plain text with no hidden or packed parts: [`scan/bune.ps1`](scan/bune.ps1). This is all of it, from top to bottom:
 
-It also compares each file's digital signature with the maker named in the dictionary and warns you when they differ. That is a hint, not a virus scan.
+| Part | What it does |
+|---|---|
+| Startup apps | Reads the `Run` and `RunOnce` lists that Windows keeps in the registry, and whether each item is switched on. |
+| Store apps | Reads which Microsoft Store apps are set to start. |
+| Startup folder | Reads the shortcuts in your Startup folders. |
+| Services | Reads the services set to start automatically, including those that share `svchost.exe`. |
+| Scheduled tasks | Reads the tasks that run when the PC starts or you sign in. |
+| Signatures | Asks Windows who signed each file, up to eight files at a time. |
+| Cleaning | Removes your account name, PC name and folder paths from the list. |
+| Report | Writes one file, `bune-report.html`, to your Temp folder and opens it. |
+
+It never turns off, deletes or changes anything, and it sends nothing. (While checking signatures, Windows may refresh its own certificate list, as it always does.)
+
+**How this is enforced.** On every change, an [automatic check](test/bune.test.mjs) takes the script apart and compares each command in it with a short list of allowed ones. A command that deletes, changes a setting or uses the internet makes the check fail.
+
+**How to check it yourself**
+
+- Open `bu-ne.cmd` in Notepad. The first lines start PowerShell, then comes the script, then the report page with the dictionary.
+- Upload the file to [VirusTotal](https://www.virustotal.com) to have many antivirus programs scan it.
+- Or skip the download and search the [online dictionary](https://gakkoshbey.github.io/bu-ne/) by name.
+
+The report also compares each file's signature with the maker named in the dictionary and warns you when they differ. That is a hint, not a virus scan: Bu Ne? cannot tell you that a PC is clean.
 
 ## Add a program
 
@@ -61,16 +79,16 @@ Translating counts too: add your language next to `en` in any entry.
 
 ## What it does not cover yet
 
-- Startup apps installed from the Microsoft Store.
-- Services that run inside `svchost.exe`.
-- Programs in the `RunOnce` keys, which start only one time.
+- Drivers and browser extensions.
+- Items made and signed by Microsoft are counted but not explained, unless the dictionary has them.
+- Startup items of other accounts on the same PC.
 
 ## Development
 
 Node 20 or later, no packages to install.
 
 ```
-node tools/build.mjs     # check the entries and write dist/index.html
+node tools/build.mjs     # check the entries and write the site and bu-ne.cmd to dist/
 node --test              # run the tests (on Windows this runs the scanner too)
 ```
 
@@ -88,7 +106,7 @@ node --test              # run the tests (on Windows this runs the scanner too)
 
 <p align="center">
   <a href="https://gakkoshbey.github.io/bu-ne/"><b>Sözlüğü aç</b></a> ·
-  <a href="https://github.com/GakkoshBEY/bu-ne/archive/refs/heads/main.zip"><b>Tarayıcıyı indir</b></a> ·
+  <a href="https://gakkoshbey.github.io/bu-ne/bu-ne.cmd"><b>Tarayıcıyı indir</b></a> ·
   <a href="CONTRIBUTING.tr.md"><b>Program ekle</b></a>
 </p>
 
@@ -112,21 +130,39 @@ Bilgisayarın her açılışta senin istemediğin onlarca program çalıştırı
 
 ### Bilgisayarına bak
 
-Windows 10 ya da 11 yeterli. Kurulacak bir şey yok.
+Windows 10 ya da 11 yeterli. Kurulacak ya da ZIP'ten çıkarılacak bir şey yok.
 
-1. [ZIP'i indir](https://github.com/GakkoshBEY/bu-ne/archive/refs/heads/main.zip) ve bir klasöre çıkar.
-2. `bune.cmd` dosyasına çift tıkla. Dosya internetten geldiği için Windows onay isteyebilir.
-3. Yaklaşık on saniye sonra rapor tarayıcında açılır.
+1. [`bu-ne.cmd`](https://gakkoshbey.github.io/bu-ne/bu-ne.cmd) dosyasını indir.
+2. Çift tıkla. Yaklaşık on saniye sonra rapor tarayıcında açılır.
 
-Tarayıcı:
+Dosya yeni olduğu ve ücretli bir sertifikayla imzalanmadığı için tarayıcın ya da Windows uyarabilir. İçi düz metindir: çalıştırmadan önce sağ tıklayıp Not Defteri'yle açabilir, ne yaptığını okuyabilirsin.
 
-- **Yalnız okur.** Hiçbir şeyi kapatmaz, silmez, değiştirmez. Kararı sen verirsin; rapor düğmenin nerede olduğunu söyler.
-- **Hiçbir yere bir şey göndermez.** Rapor, Temp klasöründe tek bir dosyadır. (İmzalara bakılırken Windows her zamanki gibi kendi sertifika listesini yenileyebilir.)
-- **Seni yazmaz.** Klasör yolları, hesap adın ve bilgisayarının adı rapora girmez.
+### Güvenli mi?
 
-Tarayıcının tamamı okuyabileceğin tek bir betik: [`scan/bune.ps1`](scan/bune.ps1).
+Bize inanmak zorunda kalmamalısın. Tarayıcı yaklaşık 200 satırlık düz metin; gizli ya da sıkıştırılmış bir parçası yok: [`scan/bune.ps1`](scan/bune.ps1). Baştan sona yaptığı her şey bu:
 
-Ayrıca her dosyanın dijital imzasını sözlükteki yapımcıyla karşılaştırır, tutmuyorsa uyarır. Bu bir ipucudur, virüs taraması değildir.
+| Bölüm | Ne yapar |
+|---|---|
+| Başlangıç uygulamaları | Windows'un kayıt defterinde tuttuğu `Run` ve `RunOnce` listelerini ve her birinin açık olup olmadığını okur. |
+| Store uygulamaları | Microsoft Store uygulamalarından hangilerinin açılışta başladığını okur. |
+| Başlangıç klasörü | Başlangıç klasörlerindeki kısayolları okur. |
+| Hizmetler | Kendiliğinden başlayan hizmetleri okur; `svchost.exe` dosyasını paylaşanlar da dâhil. |
+| Zamanlanmış görevler | Bilgisayar açılınca ya da oturum açınca çalışan görevleri okur. |
+| İmzalar | Her dosyayı kimin imzaladığını Windows'a sorar, aynı anda en fazla sekiz dosyaya bakar. |
+| Temizleme | Hesap adını, bilgisayarının adını ve klasör yollarını listeden çıkarır. |
+| Rapor | Temp klasörüne tek bir dosya yazar (`bune-report.html`) ve onu açar. |
+
+Hiçbir şeyi kapatmaz, silmez, değiştirmez; hiçbir yere bir şey göndermez. (İmzalara bakılırken Windows her zamanki gibi kendi sertifika listesini yenileyebilir.)
+
+**Bunu ne sağlıyor?** Her değişiklikte [otomatik bir denetim](test/bune.test.mjs) betiği parçalarına ayırır ve içindeki her komutu kısa bir izinli listesiyle karşılaştırır. Silen, ayar değiştiren ya da internete çıkan bir komut eklenirse denetim kırmızı yanar.
+
+**Kendin nasıl bakarsın?**
+
+- `bu-ne.cmd` dosyasını Not Defteri'yle aç. İlk satırlar PowerShell'i başlatır; ardından betik, sonra da sözlüğü taşıyan rapor sayfası gelir.
+- Dosyayı [VirusTotal](https://www.virustotal.com) sitesine yükle, birçok virüs programı birden tarasın.
+- Ya da hiç indirme, [çevrim içi sözlükte](https://gakkoshbey.github.io/bu-ne/) adıyla ara.
+
+Rapor, dosyanın imzasını sözlükteki yapımcıyla da karşılaştırır, tutmuyorsa uyarır. Bu bir ipucudur, virüs taraması değildir: Bu Ne? sana bilgisayarının temiz olduğunu söyleyemez.
 
 ### Program ekle
 
@@ -136,9 +172,9 @@ Yapabileceğin en yararlı şey bu ve tek bir dosya yeter. Dosyanın yarısını
 
 ### Henüz bakmadıkları
 
-- Microsoft Store'dan kurulan başlangıç uygulamaları.
-- `svchost.exe` içinde çalışan hizmetler.
-- Yalnız bir kez çalışan `RunOnce` kayıtları.
+- Sürücüler ve tarayıcı eklentileri.
+- Microsoft'un yaptığı ve imzaladığı ögeler sayılır ama sözlükte yoksa anlatılmaz.
+- Aynı bilgisayardaki başka hesapların başlangıç ögeleri.
 
 ### Lisans
 

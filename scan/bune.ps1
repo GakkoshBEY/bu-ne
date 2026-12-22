@@ -3,10 +3,10 @@
 # Keep this file ASCII: Windows PowerShell 5.1 misreads other characters.
 param(
   [string]$OutFile = (Join-Path $env:TEMP 'bune-report.html'),
-  [switch]$NoOpen
+  [switch]$NoOpen,
+  [string]$Page # the page with the dictionary inside; bu-ne.cmd passes it, otherwise it is built from this folder
 )
 $ErrorActionPreference = 'Stop'
-$root = Split-Path $PSScriptRoot -Parent
 $say = @{
   start = 'Bu Ne? is reading the startup list. Nothing will be changed.'
   check = 'Checking signatures'
@@ -37,8 +37,9 @@ function Test-Enabled([string]$hive, [string]$list, [string]$name) {
 }
 
 $found = New-Object Collections.Generic.List[object]
-function Add-Found([string]$kind, [string]$name, [string]$display, [string]$path, [bool]$enabled) {
-  $found.Add([pscustomobject]@{ kind = $kind; name = $name; display = $display; path = $path; enabled = $enabled })
+# $info is given for Store apps only: Windows already checked their signature at install time.
+function Add-Found([string]$kind, [string]$name, [string]$display, [string]$path, [bool]$enabled, $info) {
+  $found.Add([pscustomobject]@{ kind = $kind; name = $name; display = $display; path = $path; enabled = $enabled; info = $info })
 }
 
 Write-Host $say.start
@@ -54,6 +55,40 @@ foreach ($r in @(
   }
 }
 
+# RunOnce: runs at the next start, then Windows removes the entry.
+foreach ($k in 'HKCU:\Software', 'HKLM:\Software', 'HKLM:\Software\WOW6432Node') {
+  $key = Get-Item "$k\Microsoft\Windows\CurrentVersion\RunOnce" -ErrorAction SilentlyContinue
+  if (-not $key) { continue }
+  foreach ($n in $key.GetValueNames()) {
+    if ($n) { Add-Found 'once' $n $n (Get-ExePath $key.GetValue($n)) $true }
+  }
+}
+
+# Microsoft Store apps. State: 0 never asked to start, 1 and 3 switched off, 2 and 4 on.
+$packages = @{}
+foreach ($p in Get-AppxPackage -ErrorAction SilentlyContinue) { $packages[$p.PackageFamilyName] = $p }
+foreach ($app in Get-ChildItem 'HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\SystemAppData' -ErrorAction SilentlyContinue) {
+  $package = $packages[$app.PSChildName]
+  if (-not $package) { continue }
+  foreach ($task in Get-ChildItem $app.PSPath -ErrorAction SilentlyContinue) {
+    $state = $task.GetValue('State')
+    if (-not $state) { continue }
+    $m = (Get-AppxPackageManifest $package).Package
+    $ext = $m.Applications.Application.Extensions.Extension | Where-Object { $_.StartupTask.TaskId -eq $task.PSChildName } | Select-Object -First 1
+    $exe = "$($ext.Executable)"
+    if (-not $exe) { $exe = "$(@($m.Applications.Application)[0].Executable)" }
+    # Some names are only a pointer to a translation file; the package name is readable enough then.
+    $title = "$($m.Properties.DisplayName)"
+    if ($title -like 'ms-resource:*') { $title = ($package.Name -split '\.')[-1] }
+    $maker = "$($m.Properties.PublisherDisplayName)"
+    if ($maker -like 'ms-resource:*') { $maker = '' }
+    $signer = 'Microsoft Store'
+    if ("$($package.SignatureKind)" -notin 'Store', 'System') { $signer = "$($package.Publisher)" -replace '^.*?O="?([^",]+).*$', '$1' }
+    $valid = if ("$($package.SignatureKind)" -eq 'None') { 'NotSigned' } else { 'Valid' }
+    Add-Found 'store' $package.Name $title $exe ($state -in 2, 4) @{ exists = $true; publisher = $maker; signer = $signer; signature = $valid }
+  }
+}
+
 $shell = New-Object -ComObject WScript.Shell
 foreach ($f in @(@('HKCU', 'Startup'), @('HKLM', 'CommonStartup'))) {
   $dir = [Environment]::GetFolderPath($f[1])
@@ -65,10 +100,25 @@ foreach ($f in @(@('HKCU', 'Startup'), @('HKLM', 'CommonStartup'))) {
   }
 }
 
-# shortcut: services inside svchost.exe are skipped, read ServiceDll if people ask for them.
+# Many services share svchost.exe; the file that matters is then the ServiceDll.
+# Per-user services are copies named like "name_1a2b3"; their settings are under "name".
+function Get-ServiceDll([string]$name) {
+  foreach ($n in $name, ($name -replace '_[0-9a-f]+$', '')) {
+    foreach ($sub in '\Parameters', '') {
+      $key = Get-Item "HKLM:\SYSTEM\CurrentControlSet\Services\$n$sub" -ErrorAction SilentlyContinue
+      if (-not $key) { continue }
+      $dll = "$($key.GetValue('ServiceDll'))"
+      if ($dll) { return [Environment]::ExpandEnvironmentVariables($dll) }
+    }
+  }
+}
 foreach ($s in Get-CimInstance Win32_Service -Filter "StartMode='Auto'") {
   $path = Get-ExePath $s.PathName
-  if ($path -and $path -notmatch '\\svchost\.exe$') { Add-Found 'service' $s.Name $s.DisplayName $path $true }
+  if ($path -match '\\svchost\.exe$') {
+    $dll = Get-ServiceDll $s.Name
+    if ($dll) { $path = $dll }
+  }
+  if ($path) { Add-Found 'service' $s.Name $s.DisplayName $path $true }
 }
 
 foreach ($t in Get-ScheduledTask | Where-Object TaskPath -notlike '\Microsoft\*') {
@@ -96,7 +146,7 @@ $read = {
   $o
 }
 $jobs = @{}
-foreach ($p in $found.path | Where-Object { $_ } | Sort-Object -Unique) {
+foreach ($p in ($found | Where-Object { $_.path -and -not $_.info }).path | Sort-Object -Unique) {
   $ps = [powershell]::Create().AddScript($read).AddArgument($p)
   $ps.RunspacePool = $pool
   $jobs[$p] = @{ ps = $ps; handle = $ps.BeginInvoke() }
@@ -120,7 +170,8 @@ function Hide-Personal([string]$text) {
 }
 
 $items = @(foreach ($i in $found) {
-    $f = $files[$i.path]
+    $f = $i.info
+    if (-not $f) { $f = $files[$i.path] }
     if (-not $f) { $f = @{ exists = $false; publisher = ''; signer = ''; signature = '' } }
     [ordered]@{
       kind = $i.kind; name = Hide-Personal $i.name; display = Hide-Personal $i.display
@@ -130,12 +181,14 @@ $items = @(foreach ($i in $found) {
   })
 
 $utf8 = New-Object Text.UTF8Encoding $false
-$entries = '[' + (@(Get-ChildItem (Join-Path $root 'entries') -Filter *.json |
-      ForEach-Object { [IO.File]::ReadAllText($_.FullName, $utf8) }) -join ',') + ']'
-$data = 'window.ENTRIES=' + $entries.Replace('<', '\u003c') + ';window.SCAN=' +
-  (ConvertTo-Json -InputObject $items -Depth 4 -Compress).Replace('<', '\u003c') + ';'
-$page = [IO.File]::ReadAllText((Join-Path $root 'site\index.html'), $utf8).Replace('/*BUNE_DATA*/', $data)
-[IO.File]::WriteAllText($OutFile, $page, $utf8)
+if (-not $Page) {
+  $root = Split-Path $PSScriptRoot -Parent
+  $entries = '[' + (@(Get-ChildItem (Join-Path $root 'entries') -Filter *.json |
+        ForEach-Object { [IO.File]::ReadAllText($_.FullName, $utf8) }) -join ',') + ']'
+  $Page = [IO.File]::ReadAllText((Join-Path $root 'site\index.html'), $utf8).Replace('/*BUNE_DATA*/', 'window.ENTRIES=' + $entries.Replace('<', '\u003c') + ';/*BUNE_DATA*/')
+}
+$scan = (ConvertTo-Json -InputObject $items -Depth 4 -Compress).Replace('<', '\u003c')
+[IO.File]::WriteAllText($OutFile, $Page.Replace('/*BUNE_DATA*/', "window.SCAN=$scan;"), $utf8)
 
 Write-Host ($say.done -f $items.Count, $OutFile)
 if (-not $NoOpen) { Start-Process $OutFile }
