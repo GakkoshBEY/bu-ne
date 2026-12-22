@@ -85,11 +85,12 @@ test('the scanner writes a readable report without personal details', { skip: pr
     assert.ok(window.SCAN.length > 0)
     // Compare on/off with what Windows itself stores (odd first byte = off).
     const approved = new Map()
+    let hkcu = ''
     try {
+      hkcu = execFileSync('reg', ['query', 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'], { encoding: 'utf8', stdio: 'pipe' })
       const reg = execFileSync('reg', ['query', 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run'], { encoding: 'utf8', stdio: 'pipe' })
       for (const [, name, byte] of reg.matchAll(/^ {4}(.+?) {4}REG_BINARY {4}([0-9A-F]{2})/gm)) approved.set(name, parseInt(byte, 16) % 2 === 0)
-    } catch { /* a fresh Windows has no such key */ }
-    const hkcu = execFileSync('reg', ['query', 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'], { encoding: 'utf8', stdio: 'pipe' })
+    } catch { /* a fresh Windows has no such keys */ }
     for (const i of window.SCAN) if (i.kind === 'run' && approved.has(i.name) && hkcu.includes(`    ${i.name}    `)) assert.equal(i.enabled, approved.get(i.name), i.name)
     const found = JSON.stringify(window.SCAN).toLowerCase()
     for (const secret of [userInfo().username, hostname()].filter(s => s.length >= 3)) assert.ok(!found.includes(secret.toLowerCase()), 'account or PC name found')
