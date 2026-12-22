@@ -4,12 +4,13 @@
 
 <p align="center">
   <a href="https://gakkoshbey.github.io/bu-ne/"><b>Open the dictionary</b></a> ·
-  <a href="https://gakkoshbey.github.io/bu-ne/bu-ne.cmd"><b>Download the scanner</b></a> ·
+  <a href="https://github.com/GakkoshBEY/bu-ne/releases/latest/download/bu-ne.cmd"><b>Download the scanner</b></a> ·
   <a href="CONTRIBUTING.md"><b>Add a program</b></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/GakkoshBEY/bu-ne/actions/workflows/check.yml"><img src="https://github.com/GakkoshBEY/bu-ne/actions/workflows/check.yml/badge.svg" alt="Check status"></a>
+  <a href="https://github.com/GakkoshBEY/bu-ne/releases/latest"><img src="https://img.shields.io/github/v/release/GakkoshBEY/bu-ne?color=125a63" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-125a63" alt="MIT license"></a>
 </p>
 
@@ -37,7 +38,7 @@ It has two parts:
 
 You need Windows 10 or 11. There is nothing to install or unzip.
 
-1. Download [`bu-ne.cmd`](https://gakkoshbey.github.io/bu-ne/bu-ne.cmd).
+1. Download [`bu-ne.cmd`](https://github.com/GakkoshBEY/bu-ne/releases/latest/download/bu-ne.cmd).
 2. Double-click it. The report opens in your browser after about ten seconds.
 
 Your browser or Windows may warn you, because the file is new and not signed with a paid certificate. It is plain text: right-click it and open it in Notepad to read everything it does before you run it.
@@ -64,6 +65,7 @@ It never turns off, deletes or changes anything, and it sends nothing. (While ch
 **How to check it yourself**
 
 - Open `bu-ne.cmd` in Notepad. The first lines start PowerShell, then comes the script, then the report page with the dictionary.
+- Compare its fingerprint with the one on the [release page](https://github.com/GakkoshBEY/bu-ne/releases/latest): run `certutil -hashfile bu-ne.cmd SHA256`. GitHub builds the file from this source code, not a person.
 - Upload the file to [VirusTotal](https://www.virustotal.com) to have many antivirus programs scan it.
 - Or skip the download and search the [online dictionary](https://gakkoshbey.github.io/bu-ne/) by name.
 
@@ -106,7 +108,7 @@ node --test              # run the tests (on Windows this runs the scanner too)
 
 <p align="center">
   <a href="https://gakkoshbey.github.io/bu-ne/"><b>Sözlüğü aç</b></a> ·
-  <a href="https://gakkoshbey.github.io/bu-ne/bu-ne.cmd"><b>Tarayıcıyı indir</b></a> ·
+  <a href="https://github.com/GakkoshBEY/bu-ne/releases/latest/download/bu-ne.cmd"><b>Tarayıcıyı indir</b></a> ·
   <a href="CONTRIBUTING.tr.md"><b>Program ekle</b></a>
 </p>
 
@@ -132,7 +134,7 @@ Bilgisayarın her açılışta senin istemediğin onlarca program çalıştırı
 
 Windows 10 ya da 11 yeterli. Kurulacak ya da ZIP'ten çıkarılacak bir şey yok.
 
-1. [`bu-ne.cmd`](https://gakkoshbey.github.io/bu-ne/bu-ne.cmd) dosyasını indir.
+1. [`bu-ne.cmd`](https://github.com/GakkoshBEY/bu-ne/releases/latest/download/bu-ne.cmd) dosyasını indir.
 2. Çift tıkla. Yaklaşık on saniye sonra rapor tarayıcında açılır.
 
 Dosya yeni olduğu ve ücretli bir sertifikayla imzalanmadığı için tarayıcın ya da Windows uyarabilir. İçi düz metindir: çalıştırmadan önce sağ tıklayıp Not Defteri'yle açabilir, ne yaptığını okuyabilirsin.
@@ -159,6 +161,7 @@ Hiçbir şeyi kapatmaz, silmez, değiştirmez; hiçbir yere bir şey göndermez.
 **Kendin nasıl bakarsın?**
 
 - `bu-ne.cmd` dosyasını Not Defteri'yle aç. İlk satırlar PowerShell'i başlatır; ardından betik, sonra da sözlüğü taşıyan rapor sayfası gelir.
+- Parmak izini [sürüm sayfasındakiyle](https://github.com/GakkoshBEY/bu-ne/releases/latest) karşılaştır: `certutil -hashfile bu-ne.cmd SHA256`. Dosyayı bir kişi değil, GitHub bu kaynak koddan üretir.
 - Dosyayı [VirusTotal](https://www.virustotal.com) sitesine yükle, birçok virüs programı birden tarasın.
 - Ya da hiç indirme, [çevrim içi sözlükte](https://gakkoshbey.github.io/bu-ne/) adıyla ara.
 
