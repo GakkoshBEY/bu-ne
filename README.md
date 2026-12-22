@@ -11,6 +11,7 @@
 <p align="center">
   <a href="https://github.com/GakkoshBEY/bu-ne/actions/workflows/check.yml"><img src="https://github.com/GakkoshBEY/bu-ne/actions/workflows/check.yml/badge.svg" alt="Check status"></a>
   <a href="https://github.com/GakkoshBEY/bu-ne/releases/latest"><img src="https://img.shields.io/github/v/release/GakkoshBEY/bu-ne?color=125a63" alt="Latest release"></a>
+  <a href="https://www.virustotal.com/gui/file/5888bb9fdf94777a49c5108baa1bf6d7efdc383e7673e3460f4f102c337f7a88"><img src="https://img.shields.io/badge/VirusTotal%20v1.0.0-0%20of%2062-1b6b3a" alt="VirusTotal, v1.0.0: flagged by 0 of 62 antivirus engines"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-125a63" alt="MIT license"></a>
 </p>
 
@@ -62,11 +63,13 @@ It never turns off, deletes or changes anything, and it sends nothing. (While ch
 
 **How this is enforced.** On every change, an [automatic check](test/bune.test.mjs) takes the script apart and compares each command in it with a short list of allowed ones. A command that deletes, changes a setting or uses the internet makes the check fail.
 
+**What antivirus programs say.** [VirusTotal scanned v1.0.0](https://www.virustotal.com/gui/file/5888bb9fdf94777a49c5108baa1bf6d7efdc383e7673e3460f4f102c337f7a88) on 22 December 2026: none of 62 engines flagged it, Microsoft, Kaspersky, ESET and Bitdefender among them. The result is for that exact file; a clean scan is a good sign, not a proof.
+
 **How to check it yourself**
 
 - Open `bu-ne.cmd` in Notepad. The first lines start PowerShell, then comes the script, then the report page with the dictionary.
 - Compare its fingerprint with the one on the [release page](https://github.com/GakkoshBEY/bu-ne/releases/latest): run `certutil -hashfile bu-ne.cmd SHA256`. GitHub builds the file from this source code, not a person.
-- Upload the file to [VirusTotal](https://www.virustotal.com) to have many antivirus programs scan it.
+- Upload the file to [VirusTotal](https://www.virustotal.com) yourself and compare.
 - Or skip the download and search the [online dictionary](https://gakkoshbey.github.io/bu-ne/) by name.
 
 The report also compares each file's signature with the maker named in the dictionary and warns you when they differ. That is a hint, not a virus scan: Bu Ne? cannot tell you that a PC is clean.
@@ -158,11 +161,13 @@ Hiçbir şeyi kapatmaz, silmez, değiştirmez; hiçbir yere bir şey göndermez.
 
 **Bunu ne sağlıyor?** Her değişiklikte [otomatik bir denetim](test/bune.test.mjs) betiği parçalarına ayırır ve içindeki her komutu kısa bir izinli listesiyle karşılaştırır. Silen, ayar değiştiren ya da internete çıkan bir komut eklenirse denetim kırmızı yanar.
 
+**Virüs programları ne diyor?** [VirusTotal v1.0.0 dosyasını taradı](https://www.virustotal.com/gui/file/5888bb9fdf94777a49c5108baa1bf6d7efdc383e7673e3460f4f102c337f7a88) (22 Aralık 2026): 62 programın hiçbiri zararlı bulmadı; aralarında Microsoft, Kaspersky, ESET ve Bitdefender da var. Sonuç yalnız o dosya içindir. Temiz çıkması iyi bir işarettir, kesin kanıt değildir.
+
 **Kendin nasıl bakarsın?**
 
 - `bu-ne.cmd` dosyasını Not Defteri'yle aç. İlk satırlar PowerShell'i başlatır; ardından betik, sonra da sözlüğü taşıyan rapor sayfası gelir.
 - Parmak izini [sürüm sayfasındakiyle](https://github.com/GakkoshBEY/bu-ne/releases/latest) karşılaştır: `certutil -hashfile bu-ne.cmd SHA256`. Dosyayı bir kişi değil, GitHub bu kaynak koddan üretir.
-- Dosyayı [VirusTotal](https://www.virustotal.com) sitesine yükle, birçok virüs programı birden tarasın.
+- Dosyayı [VirusTotal](https://www.virustotal.com) sitesine kendin yükleyip karşılaştır.
 - Ya da hiç indirme, [çevrim içi sözlükte](https://gakkoshbey.github.io/bu-ne/) adıyla ara.
 
 Rapor, dosyanın imzasını sözlükteki yapımcıyla da karşılaştırır, tutmuyorsa uyarır. Bu bir ipucudur, virüs taraması değildir: Bu Ne? sana bilgisayarının temiz olduğunu söyleyemez.
